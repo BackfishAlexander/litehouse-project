@@ -1,0 +1,29 @@
+@use 'sass:math';
+@use 'sass:string';
+
+// Calculates the rem value from the px value, rem base is 16px
+@function calculate-rem($px) {
+  @return math.div($px, 16px) * 1rem;
+}
+
+// Calculates the em value from the px value, em base is 16px
+@function calculate-em($px) {
+  @return math.div($px, 16px) * 1em;
+}
+
+// Calculates the px value from the rem value, rem base is 16px
+@function calculate-px($rem) {
+  @return math.div($rem, 1rem) * 16px;
+}
+
+// Replaces `$search` with `$replace` in `$string`
+@function str-replace($string, $search, $replace: '') {
+  $index: str_index($string, $search);
+
+  @if $index {
+    @return str_slice($string, 1, $index - 1) + $replace +
+      str-replace(string.slice($string, $index + str-length($search)), $search, $replace);
+  }
+
+  @return $string;
+}

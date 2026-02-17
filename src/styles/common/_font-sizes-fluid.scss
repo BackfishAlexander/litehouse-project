@@ -1,0 +1,52 @@
+@use 'sass:map';
+@use 'sass:list';
+@use 'sass:string';
+@use 'sass:math';
+@use '@/styles/utility/functions';
+@use '@/styles/generated-tokens/scss/primitives' as *;
+@use '@/styles/generated-tokens/scss/typography' as typography;
+
+$default-min-bp: functions.calculate-rem($lh-breakpoint-mobile-max);
+$default-max-bp: functions.calculate-rem($lh-breakpoint-desktop-min);
+
+$type-base: 16;
+$type-scale: 1.32;
+$type-steps: 'xxxs', 'xxs', 'xs', 'sm', 'md', 'lg', 'xl', 'xxl', 'xxxl';
+
+$display-font-size: map.get(typography.$tokens, 'typography', 'display', 'font-size');
+
+@function get-font-size($boundary, $key) {
+  @if $boundary == 'min' {
+    @return map.get($display-font-size, $key, 'mobile');
+  } @else {
+    @return map.get($display-font-size, $key, 'desktop');
+  }
+}
+
+@function rnd($number, $places: 0) {
+  $n: 1;
+  @if $places > 0 {
+    @for $i from 1 through $places {
+      $n: $n * 10;
+    }
+  }
+  @return math.div(math.round($number * $n), $n);
+}
+
+@function clamped($min-rem, $max-rem, $min-bp: $default-min-bp, $max-bp: $default-max-bp) {
+  $slope: math.div($max-rem - $min-rem, $max-bp - $min-bp);
+  $slope-vw: rnd($slope * 100, 2);
+  $intercept-rems: rnd(($min-rem - $slope * $min-bp), 2);
+  $min-rems: rnd(($min-rem), 2);
+  $max-rems: rnd(($max-rem), 2);
+  @return clamp(#{$min-rems}, #{$slope-vw}vw + #{$intercept-rems}, #{$max-rems});
+}
+
+:root {
+  @for $i from 1 through list.length($type-steps) {
+    $step: list.nth($type-steps, $i);
+    $min: get-font-size('min', '#{$step}');
+    $max: get-font-size('max', '#{$step}');
+    --lh-fluid-font-size-#{$step}: #{clamped($min, $max)};
+  }
+}

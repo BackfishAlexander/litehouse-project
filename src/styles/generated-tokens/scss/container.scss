@@ -1,0 +1,67 @@
+
+/**
+ * Do not edit directly, this file was auto-generated.
+ * Generated on Mon, 03 Mar 2025 18:56:54 GMT
+ */
+
+$lh-container-gutter-tight: 1rem !default;
+$lh-container-gutter-medium: 1.5rem !default;
+$lh-container-gutter-default: 2rem !default;
+$lh-container-gutter-loose: 4rem !default;
+$lh-container-width-xxl: 1440px !default;
+$lh-container-width-xl: 1260px !default;
+$lh-container-width-lg: 1080px !default;
+$lh-container-width-md: 900px !default;
+$lh-container-width-sm: 720px !default;
+$lh-container-width-xs: 540px !default;
+$lh-container-width-xxs: 360px !default;
+$lh-container-width-fluid: 100% !default;
+$lh-container-margin-xl: 6rem !default;
+$lh-container-margin-lg: 4.5rem !default;
+$lh-container-margin-md: 4rem !default;
+$lh-container-margin-sm: 2rem !default;
+$lh-container-margin-xs: 1.5rem !default;
+$lh-container-margin-xxs: 1rem !default;
+$lh-container-padding-xl: 6rem !default;
+$lh-container-padding-lg: 4.5rem !default;
+$lh-container-padding-md: 4rem !default;
+$lh-container-padding-sm: 2rem !default;
+$lh-container-padding-xs: 1.5rem !default;
+$lh-container-padding-xxs: 1rem !default;
+
+$tokens: (
+  'container': (
+    'gutter': (
+      'tight': $lh-container-gutter-tight,
+      'medium': $lh-container-gutter-medium,
+      'default': $lh-container-gutter-default,
+      'loose': $lh-container-gutter-loose
+    ),
+    'width': (
+      'xxl': $lh-container-width-xxl,
+      'xl': $lh-container-width-xl,
+      'lg': $lh-container-width-lg,
+      'md': $lh-container-width-md,
+      'sm': $lh-container-width-sm,
+      'xs': $lh-container-width-xs,
+      'xxs': $lh-container-width-xxs,
+      'fluid': $lh-container-width-fluid
+    ),
+    'margin': (
+      'xl': $lh-container-margin-xl,
+      'lg': $lh-container-margin-lg,
+      'md': $lh-container-margin-md,
+      'sm': $lh-container-margin-sm,
+      'xs': $lh-container-margin-xs,
+      'xxs': $lh-container-margin-xxs
+    ),
+    'padding': (
+      'xl': $lh-container-padding-xl,
+      'lg': $lh-container-padding-lg,
+      'md': $lh-container-padding-md,
+      'sm': $lh-container-padding-sm,
+      'xs': $lh-container-padding-xs,
+      'xxs': $lh-container-padding-xxs
+    )
+  )
+);

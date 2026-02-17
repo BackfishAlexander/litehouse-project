@@ -1,0 +1,180 @@
+import { Meta, Canvas, Story, ArgTypes } from '@storybook/addon-docs/blocks';
+import * as ButtonStories from './button.stories.ts';
+
+<Meta title="Components/Button" of={ButtonStories} />
+
+# Button
+
+The `lh-button` component is used to perform an action, such as submit a form or open a modal, or to navigate.
+
+<ArgTypes
+  exclude={[
+    'fullWidth',
+    'fullWidthMobile',
+    'iconPosition',
+    'accessibleLabel',
+    'preventDefaultNavigation',
+    `'analytics-id'`,
+    'analyticsId',
+  ]}
+/>
+
+## Usage
+
+- The text content of the button goes into the default slot.
+
+<Canvas
+  of={ButtonStories.Usage}
+  story={{
+    inline: false,
+  }}
+  sourceState="shown"
+/>
+
+## Analytics
+
+- **Note:** The `bcncanalytics` attribute will be deprecated in v5.0.0. Please use `analytics-id` going forward.
+- The `lh-button` component automatically generates an `analytics-id` attribute for tracking user interactions.
+- **Analytics generation requirements:**
+  - `accessible-label` attribute OR `default slot` text **must** be present.
+  - `lh-button` **must** be used nested inside a container component OR a `lh-container` component with a `context-id` attribute.
+
+- Developers can manually populate the `analytics-id` to override the auto-generated value.
+- See more information about the `analytics-id` attribute in the [Analytics documentation](?path=/docs/foundations-analytics--overview).
+
+## Variant
+
+- The `variant` attribute changes the style of the button.
+
+<Canvas
+  of={ButtonStories.Variants}
+  story={{
+    inline: false,
+  }}
+/>
+
+## Size
+
+- **NOTE: Sizes `large`, `medium`, and `small` are deprecated and will be removed in v5.0.0. Please update to using sizes `lg`, `md`, and `sm` instead.**
+- The `size` attribute changes the size of the button.
+
+<Canvas
+  of={ButtonStories.Sizes}
+  story={{
+    inline: false,
+  }}
+/>
+
+## Disabled
+
+- The `disabled` attribute disables the button, preventing any user interaction.
+
+<Canvas
+  of={ButtonStories.Disabled}
+  story={{
+    inline: false,
+  }}
+/>
+
+## Full Width
+
+- The `full-width` attribute styles the button's width to be 100% of the parent element width.
+- If `full-width` is set to false, the button will default to the width of the label.
+
+<Canvas
+  of={ButtonStories.FullWidth}
+  story={{
+    inline: false,
+  }}
+/>
+
+## Full Width On Mobile
+
+- The `full-width-on-mobile` attribute styles the button's width to be 100% of the parent element width on mobile viewports (less than 767px).
+
+<Canvas
+  of={ButtonStories.FullWidthOnMobile}
+  story={{
+    inline: false,
+  }}
+/>
+
+## Icon
+
+- The `icon` attribute allows for a button to be rendered with an icon.
+- Any valid icon name is accepted (see [Icon documentation](../?path=/docs/components-icon--overview) for all available icons).
+- The icon will be positioned to the right of the text, unless specified in the `icon-position` attribute.
+
+<Canvas
+  of={ButtonStories.WithIcon}
+  story={{
+    inline: false,
+  }}
+/>
+
+## Icon Position
+
+- The `icon-position` will position the icon either to the left or right of the text.
+- If no value is provided, the icon will default to the right.
+
+<Canvas
+  of={ButtonStories.IconPositions}
+  story={{
+    inline: false,
+  }}
+/>
+
+## Href
+
+- If the `href` attribute is provided, the button will be rendered as a link pointing to this href URL.
+- This can be used in tandem with the `target` attribute.
+- Adding the `prevent-default-navigation` attribute will block the component from performing the default navigation. This can be used to integrate with [client-side routing](?path=/docs/getting-started-vue-applications--overview#client-side-routing).
+
+<Canvas
+  layout="center"
+  of={ButtonStories.Href}
+  story={{
+    inline: false,
+  }}
+/>
+
+## Target
+
+- The `target` attribute provides a target for the following:
+  - a link, which must be used with an `href` attribute
+  - a modal, which must be used with a `modal-id` attribute
+  - a slideout, which must be used with a `slideout-id` attribute
+
+<Canvas
+  layout="center"
+  of={ButtonStories.Target}
+  story={{
+    inline: false,
+  }}
+/>
+
+## Slot: Badge
+
+- The `badge` slot expects an `lh-badge` component. See the [`lh-badge` component](?path=/docs/components-badge--overview) for more information.
+- The `badge` slot will only be visible for a text variant button component.
+
+<Canvas
+  layout="center"
+  of={ButtonStories.BadgeType}
+  story={{
+    inline: false,
+  }}
+/>
+
+## Accessibility
+
+- Ensure the button's default slot content clearly describes its action.
+- Use the `accessible-label` attribute to provide a hidden label for screen readers if the default slot content is insufficiently descriptive. Make sure the accessible-label includes the visible text of the component.
+- The `lang` attribute can be used to specify the language of the button's text content, which helps screen readers pronounce the text correctly. This is particularly useful for buttons with text in a different language than the surrounding content.
+
+<Canvas
+  of={ButtonStories.accessibleLabel}
+  story={{
+    inline: false,
+  }}
+/>

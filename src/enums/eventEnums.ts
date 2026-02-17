@@ -1,0 +1,16 @@
+export enum EventTypes {
+  Click = 'lh-click',
+  Keydown = 'lh-keydown',
+  Focus = 'lh-focus',
+  Blur = 'lh-blur',
+  Input = 'lh-input',
+  Change = 'lh-change',
+  Search = 'lh-search',
+  Clear = 'lh-clear',
+  Show = 'lh-show',
+  Hide = 'lh-hide',
+  Open = 'lh-open',
+  Close = 'lh-close',
+  ShowMobileMegamenu = 'lh-show-mobile-megamenu',
+  HideMobileMegamenu = 'lh-hide-mobile-megamenu',
+}

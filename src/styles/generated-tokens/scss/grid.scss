@@ -1,0 +1,47 @@
+
+/**
+ * Do not edit directly, this file was auto-generated.
+ * Generated on Thu, 26 Jun 2025 15:34:56 GMT
+ */
+
+$lh-grid-gutters-mobile: 1rem !default;
+$lh-grid-gutters-tablet: 1.5rem !default;
+$lh-grid-gutters-desktop: 2rem !default;
+$lh-grid-gutters-extra-tight-mobile: 0.5rem !default;
+$lh-grid-gutters-extra-tight-tablet: 0.5rem !default;
+$lh-grid-gutters-extra-tight-desktop: 0.5rem !default;
+$lh-grid-gutters-tight-mobile: 0.5rem !default;
+$lh-grid-gutters-tight-tablet: 0.5rem !default;
+$lh-grid-gutters-tight-desktop: 1rem !default;
+$lh-grid-gutters-medium-mobile: 0.5rem !default;
+$lh-grid-gutters-medium-tablet: 1rem !default;
+$lh-grid-gutters-medium-desktop: 1.5rem !default;
+$lh-grid-gutters-default-mobile: 1rem !default;
+$lh-grid-gutters-default-tablet: 1.5rem !default;
+$lh-grid-gutters-default-desktop: 2rem !default;
+$lh-grid-gutters-loose-mobile: 1.5rem !default;
+$lh-grid-gutters-loose-tablet: 2rem !default;
+$lh-grid-gutters-loose-desktop: 4rem !default;
+
+$tokens: (
+  'grid': (
+    'gutters-mobile': $lh-grid-gutters-mobile,
+    'gutters-tablet': $lh-grid-gutters-tablet,
+    'gutters-desktop': $lh-grid-gutters-desktop,
+    'gutters-extra-tight-mobile': $lh-grid-gutters-extra-tight-mobile,
+    'gutters-extra-tight-tablet': $lh-grid-gutters-extra-tight-tablet,
+    'gutters-extra-tight-desktop': $lh-grid-gutters-extra-tight-desktop,
+    'gutters-tight-mobile': $lh-grid-gutters-tight-mobile,
+    'gutters-tight-tablet': $lh-grid-gutters-tight-tablet,
+    'gutters-tight-desktop': $lh-grid-gutters-tight-desktop,
+    'gutters-medium-mobile': $lh-grid-gutters-medium-mobile,
+    'gutters-medium-tablet': $lh-grid-gutters-medium-tablet,
+    'gutters-medium-desktop': $lh-grid-gutters-medium-desktop,
+    'gutters-default-mobile': $lh-grid-gutters-default-mobile,
+    'gutters-default-tablet': $lh-grid-gutters-default-tablet,
+    'gutters-default-desktop': $lh-grid-gutters-default-desktop,
+    'gutters-loose-mobile': $lh-grid-gutters-loose-mobile,
+    'gutters-loose-tablet': $lh-grid-gutters-loose-tablet,
+    'gutters-loose-desktop': $lh-grid-gutters-loose-desktop
+  )
+);

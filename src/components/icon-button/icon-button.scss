@@ -1,0 +1,47 @@
+@use '@/styles/generated-tokens/scss/icon' as *;
+@use '@/styles/utility/mixins' as *;
+@use 'sass:map';
+
+.lh-icon-button {
+  display: inline-flex;
+  flex-direction: row;
+
+  --icon-button-text-decoration: none;
+  --mode-button-cta-color: var(--dismiss-icon-color, var(--mode-icon-button-color));
+
+  @include add-spacing;
+
+  $icon-sizes: map.get($tokens, 'icon', 'size');
+  @each $name, $value in $icon-sizes {
+    &--size-#{$name} {
+      width: $value;
+      height: auto;
+
+      .lh-icon {
+        font-size: var(--lh-icon-size-#{$name});
+      }
+    }
+  }
+}
+
+lh-button {
+  position: relative;
+
+  @include slotted-badge;
+}
+
+//Nested lh-button focus styles for slotted icon and badge
+@mixin icon-button-focus {
+  ::slotted(lh-icon) {
+    border-radius: 100%;
+    position: relative;
+    outline: 4px solid var(--mode-color-focus);
+    outline-offset: var(--lh-spacing-8);
+
+    @include add-z-index('button');
+  }
+
+  ::slotted(lh-badge) {
+    @include add-z-index('button');
+  }
+}

@@ -1,0 +1,223 @@
+@use '@/styles/utility/mixins' as *;
+@use '@/styles/generated-tokens/scss/container' as container;
+@use '@/styles/generated-tokens/scss/spacing' as spacing;
+@use '@/styles/common/themes' as *;
+@use 'sass:map';
+
+:host {
+  --text-align: left;
+  --inherited-gap: var(--gap, 0);
+
+  display: block;
+}
+
+$alignments: ('left', 'center', 'right');
+
+.lh-container {
+  box-sizing: border-box;
+  background: var(--mode-background-color);
+  align-content: center;
+
+  @include breakpoint-min(tablet) {
+    min-height: var(--container-min-height, auto);
+  }
+
+  @include add-themes;
+
+  &--spacing-default {
+    --gap: var(--lh-spacing-row-gap-default);
+  }
+
+  &--spacing-extra-tight {
+    --gap: var(--lh-spacing-row-gap-extra-tight);
+  }
+
+  &--spacing-tight {
+    --gap: var(--lh-spacing-row-gap-tight);
+  }
+
+  &--spacing-loose {
+    --gap: var(--lh-spacing-row-gap-loose);
+  }
+
+  &--spacing-none {
+    --gap: 0;
+  }
+
+  // spacing for typography for styles-only
+  &[class*='lh-container--spacing-'] .lh-container__content > .lh-typography + .lh-typography {
+    margin-block-start: var(--gap);
+  }
+
+  &__content {
+    margin: auto;
+    box-sizing: border-box;
+  }
+
+  /**
+  * alignment property styles
+  */
+
+  @each $value in $alignments {
+    &--alignment-#{$value} &__content {
+      text-align: #{$value};
+      --text-align: #{$value};
+
+      @if $value == 'left' {
+        --align-margin-left: 0;
+        --align-margin-right: auto;
+      }
+
+      @if $value == 'center' {
+        --align-margin-left: auto;
+        --align-margin-right: auto;
+      }
+
+      @if $value == 'right' {
+        --align-margin-left: auto;
+        --align-margin-right: 0;
+      }
+    }
+  }
+
+  /**
+  * gutters property styles
+  */
+  $gutter-spacings: map.get(container.$tokens, 'container', 'gutter');
+
+  @each $name, $value in $gutter-spacings {
+    &--gutters-#{$name} {
+      padding-left: $value;
+      padding-right: $value;
+    }
+  }
+
+  &--gutters-none {
+    padding-left: 0px;
+    padding-right: 0px;
+  }
+
+  /**
+  * creates margin-bottom, margin-top, padding-bottom, and padding-top property styles for each breakpoint
+  * based on the vertical spacing tokens from spacing.scss
+  * Example:
+  * @media (min-width: 768px) {
+  *   .padding-top--lg { padding-top: 4rem; }
+  * }
+  */
+
+  @each $breakpoint in ('mobile', 'tablet', 'desktop') {
+    @each $vs-name, $vs-breakpoint-values in map.get(spacing.$tokens, 'spacing', 'vertical') {
+      @each $spacing in ('top', 'bottom') {
+        $value-at-breakpoint: map.get($vs-breakpoint-values, $breakpoint);
+
+        @include breakpoint-min($breakpoint) {
+          // .lh-container--margin-top-lg
+          &--margin-#{$spacing}-#{$vs-name} {
+            margin-#{$spacing}: $value-at-breakpoint;
+          }
+
+          // .lh-container--padding-top-lg
+          &--padding-#{$spacing}-#{$vs-name} {
+            padding-#{$spacing}: $value-at-breakpoint;
+          }
+        }
+      }
+    }
+  }
+
+  &--margin-top-none {
+    margin-top: 0px;
+  }
+
+  &--margin-bottom-none {
+    margin-bottom: 0px;
+  }
+
+  &--padding-top-none {
+    padding-top: 0px;
+  }
+
+  &--padding-bottom-none {
+    padding-bottom: 0px;
+  }
+
+  /**
+  * content-width property styles
+  */
+
+  $content-width-sizes: map.get(container.$tokens, 'container', 'width');
+
+  @each $name, $value in $content-width-sizes {
+    /* on mobile, all options will be max-width: 100% */
+    &--content-width-#{$name} &__content {
+      max-width: 100%;
+    }
+
+    /* for tablet and above breakpoints, max-width is variable */
+    @include breakpoint-min(tablet) {
+      &--content-width-#{$name} &__content {
+        max-width: #{$value};
+      }
+    }
+  }
+
+  /**
+  * width property styles
+  */
+
+  $widths: (
+    'full': 1440px,
+    'medium': 1224px,
+    'narrow': 920px,
+    'fluid': 100%,
+  );
+
+  @each $name, $value in $widths {
+    /* on mobile, all options will be max-width: 100% */
+    &--width-#{$name} &__content {
+      max-width: 100%;
+    }
+
+    /* for tablet and above breakpoints, max-width is variable */
+    @include breakpoint-min(tablet) {
+      &--width-#{$name} &__content {
+        max-width: #{$value};
+      }
+    }
+  }
+
+  // fix for the nested container top margin-block - should inherit spacing like other nested components
+  &--margin-top-none {
+    margin-block-start: var(--inherited-gap);
+  }
+
+  // for the first nested child container, do not apply the top margin-block
+  @at-root :host(:first-child) &--margin-top-none {
+    margin-block-start: 0;
+  }
+
+  &--overlay {
+    position: relative;
+
+    &::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      background-image: url("data:image/svg+xml,%3Csvg%20width%3D'288'%20height%3D'288'%20viewBox%3D'0%200%20288%20288'%20fill%3D'none'%20xmlns%3D'http%3A//www.w3.org/2000/svg'%3E%3Cg%20opacity%3D'0.05'%3E%3Cpath%20d%3D'M56.038%2087.9904H36V56.0062H56.038V36H87.962V56.0062H108V87.9938H87.962V108H56.038V87.9904Z'%20fill%3D'white'/%3E%3Cpath%20d%3D'M216%20108C202.629%20100.525%20194.525%2088.6306%20190.351%2075.5696C186.015%2062.0203%20186.736%2045.9916%20191.755%2036C199.39%2039.8935%20207.071%2041.8946%20216%2041.8674C224.928%2041.8403%20232.61%2039.8902%20240.244%2036C245.263%2045.9882%20245.984%2062.0169%20241.652%2075.5696C237.475%2088.6306%20229.371%20100.525%20216%20108Z'%20fill%3D'white'/%3E%3Cpath%20d%3D'M71.9997%20252C58.6287%20244.525%2050.5249%20232.631%2046.3506%20219.57C42.0154%20206.02%2042.7363%20189.992%2047.7555%20180C55.3898%20183.894%2063.0711%20185.895%2071.9997%20185.867C80.9283%20185.84%2088.6096%20183.89%2096.244%20180C101.263%20189.988%20101.984%20206.017%2097.6522%20219.57C93.4745%20232.631%2085.3708%20244.525%2071.9997%20252Z'%20fill%3D'white'/%3E%3Cpath%20d%3D'M200.038%20231.99H180V200.006H200.038V180H231.962V200.006H252V231.994H231.962V252H200.038V231.99Z'%20fill%3D'white'/%3E%3C/g%3E%3C/svg%3E");
+      background-repeat: repeat;
+      background-size: auto;
+      opacity: 1;
+      pointer-events: none;
+      z-index: 1;
+
+      // on smaller breakpoints, make the background size smaller depending on the size of the viewport
+      // not larger than 228px and not smaller than 112px
+      @include breakpoint-max(tablet) {
+        background-size: clamp(112px, 30vw, 228px);
+      }
+    }
+  }
+}

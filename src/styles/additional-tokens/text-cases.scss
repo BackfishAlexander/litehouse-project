@@ -1,0 +1,11 @@
+$text-cases: (
+  'mixed': default,
+  'uppercase': uppercase,
+  'lowercase': lowercase,
+);
+
+:root {
+  @each $name, $value in $text-cases {
+    --#{$name}: #{$value};
+  }
+}

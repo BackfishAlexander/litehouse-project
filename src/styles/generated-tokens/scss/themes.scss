@@ -1,0 +1,41 @@
+
+/**
+ * Do not edit directly, this file was auto-generated.
+ * Generated on Mon, 06 Oct 2025 17:59:14 GMT
+ */
+
+$lh-themes-light-transparent: transparent !default;
+$lh-themes-light-primary-light-gradient: linear-gradient(196.71deg, #ffffff 8.17%, #ebf9ff 50.59%) !default;
+$lh-themes-light-primary-light-gradient-bottom: linear-gradient(180deg, #ebf9ff 0%, #ffffff 100%) !default;
+$lh-themes-light-secondary-light-gradient: linear-gradient(196.71deg, #ffffff 8.17%, #def3f3 50.59%) !default;
+$lh-themes-light-white: #ffffff !default;
+$lh-themes-light-neutral-light: #f8f5f1 !default;
+$lh-themes-light-primary-light: #d7f0f9 !default;
+$lh-themes-light-secondary-light: #def3f3 !default;
+$lh-themes-dark-primary-dark: #17759f !default;
+$lh-themes-dark-primary-extra-dark: #00465e !default;
+$lh-themes-dark-secondary-dark: #542753 !default;
+$lh-themes-dark-brand-one-dark: #226139 !default;
+$lh-themes-dark-brand-two-dark: #933810 !default;
+
+$tokens: (
+  'themes': (
+    'light': (
+      'transparent': $lh-themes-light-transparent,
+      'primary-light-gradient': $lh-themes-light-primary-light-gradient,
+      'primary-light-gradient-bottom': $lh-themes-light-primary-light-gradient-bottom,
+      'secondary-light-gradient': $lh-themes-light-secondary-light-gradient,
+      'white': $lh-themes-light-white,
+      'neutral-light': $lh-themes-light-neutral-light,
+      'primary-light': $lh-themes-light-primary-light,
+      'secondary-light': $lh-themes-light-secondary-light
+    ),
+    'dark': (
+      'primary-dark': $lh-themes-dark-primary-dark,
+      'primary-extra-dark': $lh-themes-dark-primary-extra-dark,
+      'secondary-dark': $lh-themes-dark-secondary-dark,
+      'brand-one-dark': $lh-themes-dark-brand-one-dark,
+      'brand-two-dark': $lh-themes-dark-brand-two-dark
+    )
+  )
+);

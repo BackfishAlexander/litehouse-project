@@ -1,0 +1,275 @@
+import { Meta, Canvas, Story, ArgTypes, Source } from '@storybook/addon-docs/blocks';
+import * as IconStories from './icon.stories';
+
+<Meta title="Components/Icon" of={IconStories} />
+
+# Icon
+
+Litehouse provides a set of commonly used interface icons. These icons are designed to be used with the `Icon` component, which provides a consistent way to render SVG icons across your application.
+
+<ArgTypes exclude={['color', 'backgroundFill', 'accessibleLabel']} />
+
+## Usage
+
+- This component does not have a default slot.
+- There are two ways to use icons:
+
+- **Using the Icon component:** You can pass the name of the icon you want to use as a string to the `name` attribute.
+
+<Canvas
+  of={IconStories.UsageComponent}
+  story={{
+    inline: false,
+  }}
+  sourceState="shown"
+/>
+
+- **Using the [Icon Font](#icon-font):** You can use the icon font directly by importing the `litehouse-icon-font.css` and `litehouse-icon-font.woff2` files and using the `lh-icon` class.
+
+<Canvas
+  of={IconStories.UsageIconFont}
+  story={{
+    inline: false,
+  }}
+  sourceState="shown"
+/>
+
+## All icons with names
+
+- Below is a list of all of the icons in the library, along with the corresponding icon names:
+
+<Canvas
+  layout="center"
+  of={IconStories.Names}
+  story={{
+    inline: false,
+  }}
+/>
+
+## Size
+
+- Icons can be resized using the `size` attribute.
+- The available sizes are:
+  - `xs`
+  - `sm`
+  - `md`
+  - `lg`
+  - `xl`
+  - `xxl`
+
+```html
+<lh-icon name="calculator" size="xxl"></lh-icon>
+```
+
+<Canvas
+  layout="center"
+  of={IconStories.Sizes}
+  story={{
+    inline: false,
+  }}
+/>
+
+## Gradient
+
+- Icons can be styled with a gradient colorization by using the `gradient` attribute.
+- This attribute will override the contextual color set by the icon wrapper element.
+
+```html
+<lh-icon name="brain" gradient></lh-icon>
+```
+
+<Canvas
+  layout="center"
+  of={IconStories.Gradient}
+  story={{
+    inline: false,
+  }}
+/>
+
+## Background Fill
+
+- Icons can be styled with a circular background by using the `background-fill` attribute,
+- Icons within the circular background will render as black unless the `gradient` attribute is added.
+
+<Canvas
+  layout="center"
+  of={IconStories.BackgroundFill}
+  story={{
+    inline: false,
+  }}
+/>
+
+#### Example with card
+
+<Canvas
+  layout="center"
+  of={IconStories.ExampleWithCard}
+  story={{
+    inline: false,
+  }}
+/>
+
+## Color
+
+- The icons inherit the color of their parent element by default.
+- An icon that is a part of another component will have the color specified for that component.
+- In rare cases, if you need to change the color of a standalone icon, use the color tokens on the wrapper element.
+- If an icon has the `gradient` or `background-fill` attributes set, the inherited color will be ignored.
+- If a color is used for the icon, it needs to pass the 3:1 color contrast accessibility requirement for non-text. You can use a color contrast checker to ensure this requirement.
+- Recommended icon colors include:
+  - **Light Mode Recommended:**
+    - Primary 900 `--lh-color-primary-900`
+    - Black `--lh-color-neutral-black`
+    - Dark Aster `--lh-color-brand-dark-aster`
+    - Dark Pine `--lh-color-brand-dark-pine`
+    - Dark Clay `--lh-color-brand-dark-clay`
+  - **Dark Mode Recommended:**
+    - Primary 100 `--lh-color-primary-100`
+    - White `--lh-color-neutral-white`
+    - Light Aster `--lh-color-brand-light-aster`
+    - Light Pine `--lh-color-brand-light-pine`
+    - Light Clay `--lh-color-brand-light-clay`
+
+<Canvas
+  layout="center"
+  of={IconStories.Color}
+  story={{
+    inline: false,
+  }}
+/>
+
+## Using icon font
+
+- To use the icon font, include the most recent css URL in your project:
+
+```html
+<link
+  rel="stylesheet"
+  type="text/css"
+  href="https://litehouse.bcbsnc.com/assets/fonts/icon-font/litehouse-icon-font.css"
+/>
+```
+
+or use the versioned URL:
+
+<Source
+  language="html"
+  format={false}
+  code={`
+<link
+  rel="stylesheet"
+  type="text/css"
+  href="https://litehouse.bcbsnc.com/cdn/v${process.env.CURRENT_VERSION}/icon-font/litehouse-icon-font.css"
+/>
+`}
+/>
+
+- Then use the `lh-icon` class and the icon name as a class on an `i` element.
+
+```html
+<i class="lh-icon lh-icon--brain"></i>
+```
+
+<Canvas
+  layout="center"
+  of={IconStories.IconFontSingle}
+  story={{
+    inline: false,
+  }}
+/>
+
+## Accessibility
+
+- The maximum length of `accessible-label` is 125 characters.
+- Icons are hidden from the assistive technologies by default.
+- If you need to make it visible to assistive technologies, add `aria-hidden="false"` attribute. The name of the icon will be narrated.
+
+  ```html
+  <lh-icon name="activity" aria-hidden="false"></lh-icon>
+  ```
+
+- You can also customize the descriptive label for screen readers. This can be done by adding an `accessible-label` attribute to the icon. The `accessible-label` for the icon should only describe the icon.
+
+  ```html
+  <lh-icon name="activity" accessible-label="Custom aria description"></lh-icon>
+  ```
+
+- If the icon is indicating a user to a call to action that is not already indicated through a parent button or link, then `accessible-label` is required.
+- If an icon is providing important information that could be lost if the icon is removed, `accessible-label` is required.
+
+<Canvas
+  layout="center"
+  of={IconStories.Accessibility}
+  story={{
+    inline: false,
+  }}
+/>
+
+## Icon name changes (February 2024)
+
+- The names of the icons in the library are subject to change in February 2024.
+- The names are updated to be more descriptive and consistent with the icon's purpose.
+- Icon names are now in kebab format. The old names are deprecated and will not work.
+- It is recommended that you update your code to use the new names as soon as possible.
+
+### Updated icon names
+
+- Card -> `credit-card`
+- FooterFacebookLogo -> `facebook-logo-filled`
+- FooterInstagramLogo -> `instagram-logo-filled`
+- FooterLinkedinLogo -> `linkedin-logo-filled`
+- FooterPinterestLogo -> `pinterest-logo-filled`
+- FooterXLogo -> `x-logo-filled`
+- FooterYoutubeLogo -> `youtube-logo-filled`
+- House -> `house-line`
+- CurrencyDollar -> dollar-sign
+- Search -> `magnifying-glass`
+
+### New icons
+
+- `airplane`
+- `app-store-logo`
+- `archive-tray`
+- `barcode`
+- `call-bell`
+- `car-profile`
+- `confetti`
+- `cursor`
+- `devices`
+- `dna`
+- `export`
+- `figma-logo`
+- `fingerprint`
+- `finger-tap`
+- `hand-coins`
+- `infinity`
+- `lock`
+- `navigation-arrow`
+- `number-circle-zero`
+- `paper-plane-tilt`
+- `peace`
+- `person-simple`
+- `person-simple-bike`
+- `pinterest-logo`
+- `seal-check`
+- `shield-check`
+- `signature`
+- `sort-ascending`
+- `sort-descending`
+- `support`
+- `tool`
+- `tray`
+- `unlock`
+- `user-minus`
+- `user-switch`
+- `virus`
+
+### Deleted icons
+
+- `ChatCircleDots`
+- `EnvelopeSimpleDuo`
+- `FilePdf`
+- `FooterRssSimple`
+- `FooterTwitterLogo`
+- `Icon`
+- `TwitterLogo`

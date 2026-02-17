@@ -1,0 +1,25 @@
+
+/**
+ * Do not edit directly, this file was auto-generated.
+ * Generated on Fri, 25 Apr 2025 13:54:25 GMT
+ */
+
+$lh-tooltip-padding-top: 0.5rem !default;
+$lh-tooltip-padding-bottom: 0.5rem !default;
+$lh-tooltip-padding-left: 0.75rem !default;
+$lh-tooltip-padding-right: 0.75rem !default;
+$lh-tooltip-font-size: 0.75rem !default;
+$lh-tooltip-border-radius: 0.25rem !default;
+$lh-tooltip-underline-color: #0085bc !default;
+
+$tokens: (
+  'tooltip': (
+    'padding-top': $lh-tooltip-padding-top,
+    'padding-bottom': $lh-tooltip-padding-bottom,
+    'padding-left': $lh-tooltip-padding-left,
+    'padding-right': $lh-tooltip-padding-right,
+    'font-size': $lh-tooltip-font-size,
+    'border-radius': $lh-tooltip-border-radius,
+    'underline-color': $lh-tooltip-underline-color
+  )
+);

@@ -1,0 +1,16 @@
+:host,
+:root {
+  --lh-radio-height: 18px;
+  --lh-radio-width: 18px;
+  --lh-radio-border: 1px solid var(--mode-form-input-border-color);
+  --lh-radio-box-shadow: 0px 0px 0px 2px var(--mode-color-focus);
+  --lh-radio-label-padding-left: 8px;
+  --lh-radio-label-line-height: 22px;
+  --lh-radio-error-message-line-height: 16px;
+  --lh-radio-error-message-padding-top: 4px;
+  --lh-radio-asterisk-padding-left: 6px;
+  --lh-radio-label-gap: 12px;
+  --lh-radio-box-shadow: 0px 0px 0px 2px var(--mode-color-focus);
+  --lh-radio-border-radius: 50%;
+  --lh-radio-padding: 3px;
+}

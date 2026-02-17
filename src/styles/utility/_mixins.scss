@@ -1,0 +1,773 @@
+@use '@/styles/generated-tokens/scss/primitives' as *;
+@use '@/styles/generated-tokens/scss/color' as *;
+@use '@/styles/generated-tokens/scss/mode.dark' as tokens-dark;
+@use '@/styles/generated-tokens/scss/mode.light' as tokens-light;
+@use '@/styles/generated-tokens/scss/themes' as themes;
+@use 'sass:map';
+@use 'sass:math';
+@use 'sass:meta';
+@use 'sass:string';
+
+:host {
+  all: initial;
+}
+
+[hidden] {
+  display: none;
+}
+
+/**
+ * Reset mixins
+ */
+
+@mixin reset-host {
+  margin: 0 !important;
+  padding-top: 0 !important;
+  padding-bottom: 0 !important;
+  text-align: initial !important;
+  text-transform: initial !important;
+  font-style: initial !important;
+  font-weight: initial !important;
+  justify-content: initial !important;
+  align-items: initial !important;
+}
+
+@mixin reset-text {
+  font-family: var(--lh-font-family-sans-serif);
+  color: inherit;
+  font-size: inherit;
+  font-weight: inherit;
+  background-color: inherit;
+  line-height: var(--lh-line-height-1-375);
+  text-align: left;
+  text-decoration: none;
+  text-shadow: none;
+  text-transform: none;
+  letter-spacing: normal;
+  word-break: normal;
+  white-space: normal;
+  word-spacing: normal;
+  line-break: auto;
+  hyphens: manual;
+}
+
+/**
+ * Themes related mixins
+ */
+
+$dark-vars: map.get(tokens-dark.$tokens, 'dark');
+$light-vars: map.get(tokens-light.$tokens, 'light');
+
+// Function to generate CSS variables
+@mixin generate-css-variables($tokens: $light-vars, $prefix: '') {
+  @each $context, $value in $tokens {
+    @if meta.type-of($value) == 'map' {
+      @include generate-css-variables($value, $prefix + '-' + $context);
+    } @else {
+      $variable-name: $prefix + '-' + $context;
+      $variable-name: string.slice($variable-name, 2);
+
+      --mode-#{$variable-name}: #{$value};
+    }
+  }
+}
+
+// Light mode - text dark, works with the darker backgrounds
+@mixin lh-base-light-mode {
+  @include generate-css-variables($light-vars);
+
+  --toggle-slider-background-color-mode: var(--lh-color-neutral-200);
+  --toggle-slider-border-color-mode: var(--lh-color-neutral-200);
+  --toggle-slider-hover-background-color-mode: var(--lh-color-neutral-300);
+  --toggle-slider-hover-border-color-mode: var(--lh-color-neutral-300);
+  --toggle-slider-disabled-background-color-mode: var(--lh-color-neutral-100);
+  --toggle-slider-disabled-border-color-mode: var(--lh-color-neutral-100);
+  --toggle-slider-on-background-color-mode: var(--lh-color-primary-800);
+  --toggle-slider-on-border-color-mode: var(--lh-color-primary-800);
+  --toggle-slider-on-hover-background-color-mode: var(--lh-color-primary-900);
+  --toggle-slider-on-hover-border-color-mode: var(--lh-color-primary-900);
+  --toggle-button-background-color-mode: var(--lh-color-neutral-white);
+  --toggle-button-hover-background-color-mode: var(--lh-color-neutral-white);
+  --toggle-button-on-background-color-mode: var(--lh-color-neutral-white);
+  --toggle-button-on-hover-background-color-mode: var(--lh-color-neutral-white);
+  --toggle-button-disabled-background-color-mode: var(--lh-color-neutral-white);
+
+  --radio-checkbox-background-disabled: var(--lh-color-neutral-100);
+  --radio-disabled-checked-box-shadow: inset 0px 0px 0px 3px var(--lh-color-neutral-100);
+
+  --mode-progress-bar-color: var(--lh-light-color-brand-dark-aster, #ffffff);
+  --mode-input-control-border-focus: var(--lh-color-primary-800);
+  --mode-search-input-enter-button-color: var(--lh-color-primary-800);
+}
+
+// Dark mode - text light, works with the lighter backgrounds
+@mixin lh-base-dark-mode {
+  @include generate-css-variables($dark-vars);
+
+  // "Toggle" component styles
+  --toggle-slider-background-color-mode: transparent;
+  --toggle-button-background-color-mode: var(--lh-color-neutral-white);
+  --toggle-slider-border-color-mode: var(--lh-color-neutral-white);
+  --toggle-slider-on-background-color-mode: var(--lh-color-neutral-white);
+  --toggle-button-on-background-color-mode: var(--mode-background-color);
+  --toggle-slider-on-border-color-mode: var(--lh-color-neutral-white);
+  --toggle-slider-hover-background-color-mode: hsl(from var(--mode-background-color) h s calc(l - 8));
+  --toggle-button-hover-background-color-mode: var(--lh-color-neutral-white);
+  --toggle-slider-on-hover-background-color-mode: var(--lh-color-neutral-white);
+  --toggle-button-on-hover-background-color-mode: hsl(from var(--mode-background-color) h s calc(l - 8));
+  --toggle-slider-on-hover-border-color-mode: var(--lh-color-neutral-white);
+  --toggle-slider-hover-border-color-mode: var(--lh-color-neutral-white);
+  --toggle-slider-disabled-background-color-mode: hsl(from var(--mode-background-color) h s calc(l - 8));
+  --toggle-button-disabled-background-color-mode: var(--mode-background-color);
+  --toggle-slider-disabled-border-color-mode: hsl(from var(--mode-background-color) h s calc(l - 8));
+
+  --tooltip-background-color-mode: var(--lh-dark-tooltip-background-color);
+  --tooltip-color-mode: var(--lh-dark-tooltip-text-color);
+  --tooltip-trigger-color-mode: var(--lh-dark-tooltip-trigger-color);
+  --input-placeholder-text-color-mode: var(--lh-color-neutral-100);
+  --input-color-scheme-mode: dark;
+  --input-icon-color-mode: var(--lh-color-neutral-white);
+
+  --select-border-color-mode: var(--lh-color-neutral-white);
+  --select-color-mode: var(--lh-color-neutral-white);
+  --select-error-color-mode: var(--lh-color-error-100);
+  --select-help-text-color-mode: var(--lh-color-neutral-white);
+  --option-color-mode: var(--lh-color-neutral-white);
+
+  --icon-button-color-mode: var(--lh-color-neutral-white);
+
+  --radio-checkbox-background-disabled: var(--lh-color-neutral-300);
+  --radio-disabled-checked-box-shadow: inset 0px 0px 0px 3px var(--lh-color-neutral-300);
+
+  --mode-progress-bar-color: var(--lh-dark-color-brand-dark-aster, #542753);
+  --mode-input-control-border-focus: var(--lh-color-primary-100);
+  --mode-search-input-enter-button-color: var(--mode-form-input-icon-color);
+}
+
+/**
+* Breakpoint mixins
+*/
+
+@mixin breakpoint-min($point) {
+  @if $point == tablet {
+    @media (min-width: $lh-breakpoint-tablet-min) {
+      @content;
+    }
+  }
+
+  @if $point == desktop {
+    @media (min-width: $lh-breakpoint-desktop-min) {
+      @content;
+    }
+  }
+
+  @if $point == 'max-width' {
+    @media (min-width: $lh-breakpoint-desktop-max) {
+      @content;
+    }
+  }
+
+  // no media query because styles are mobile-first
+  @if $point == mobile {
+    @content;
+  }
+}
+
+@mixin breakpoint-max($point) {
+  // @media (max-width: 767px)
+  @if $point == mobile {
+    @media (max-width: $lh-breakpoint-mobile-max) {
+      @content;
+    }
+  }
+
+  // @media (max-width: 1023px)
+  @if $point == tablet {
+    @media (max-width: $lh-breakpoint-tablet-max) {
+      @content;
+    }
+  }
+
+  // @media (max-width: 1440px)
+  @if $point == desktop {
+    @media (max-width: $lh-breakpoint-desktop-max) {
+      @content;
+    }
+  }
+}
+
+/**
+* Container mixins
+*/
+
+@mixin container-min($point) {
+  @if $point == tablet {
+    @container (min-width: #{$lh-breakpoint-tablet-min}) {
+      @content;
+    }
+  }
+
+  @if $point == desktop {
+    @container (min-width: #{$lh-breakpoint-desktop-min}) {
+      @content;
+    }
+  }
+
+  // no media query because styles are mobile-first
+  @if $point == mobile {
+    @content;
+  }
+}
+
+// Style for the links added in the slots
+@mixin slotted-link {
+  slot::slotted(a),
+  slot::slotted(a:visited) {
+    color: var(--mode-typography-link);
+  }
+}
+
+/* Form required asterisk style */
+@mixin required-asterisk {
+  &--required {
+    --legend-content: '*';
+
+    &:not([class*='group']) *[class*='__label']::after {
+      content: '*';
+      display: inline-block;
+      font-family: var(--lh-font-family-sans-serif);
+      color: var(--mode-form-error-text);
+      font-weight: var(--lh-font-weight-bold);
+    }
+
+    // styles only - add spacing between the label and the asterisk
+    *[class*='__label']:not(:has(slot))::after {
+      margin-left: var(--lh-spacing-4);
+    }
+
+    & {
+      slot[name='legend']::after,
+      legend::after {
+        margin-left: var(--lh-spacing-4);
+      }
+    }
+  }
+}
+
+/**
+* shared styles between Radio Group and Checkbox Group
+*/
+@mixin group-checkbox-and-radio($group-type) {
+  .lh-#{$group-type}-group {
+    @include add-alignment;
+    @include add-spacing;
+    @include required-asterisk;
+
+    border: none;
+    display: block;
+    margin-inline-end: 0;
+    margin-inline-start: 0;
+    padding: 0;
+
+    slot[name='legend'] {
+      display: block;
+      margin-block-start: var(--lh-spacing-4);
+    }
+
+    &__controls {
+      --gap: var(--lh-spacing-12); // all individual check/radio boxes have a margin-top inside a group
+    }
+  }
+
+  .lh-#{$group-type}-group__error-message {
+    line-height: var(--lh-#{$group-type}-error-message-line-height);
+    margin-top: var(--lh-spacing-16);
+
+    @include form-error-message;
+  }
+}
+
+/** Change the color of legend text based on the mode and if the error class is present.
+ * If an error class is present, the color will be the error mode color (red/light red);
+ * if no error class, the color will be the typography text mode color (dark gray/white).
+ */
+@mixin legend-color($group-type) {
+  :host,
+  :root {
+    --mode-legend-color: var(--mode-typography-text);
+  }
+
+  .lh-#{$group-type}-group--error {
+    --mode-legend-color: var(--mode-form-error-label);
+  }
+}
+
+/**
+ * Mixin for resetting the form elements
+ */
+@mixin form-input-reset {
+  appearance: none;
+  -webkit-appearance: none;
+  margin: 0;
+  border: 0;
+  padding: 0;
+  display: inline-block;
+  vertical-align: middle;
+  white-space: normal;
+  background: transparent;
+  line-height: 1;
+  color-scheme: var(--mode-form-input-color-scheme);
+  -webkit-font-smoothing: antialiased;
+  -webkit-box-sizing: border-box;
+  -moz-box-sizing: border-box;
+  box-sizing: border-box;
+
+  // remove the native password reveal icon in Edge
+  &::-ms-reveal {
+    display: none;
+  }
+
+  /* Remove the outer glow in Webkit */
+  & {
+    &:focus {
+      outline: 0;
+    }
+  }
+}
+
+@mixin underline-component($component) {
+  #{$component}::after {
+    background-image: linear-gradient(
+      90deg,
+      var(--mode-tooltip-trigger-color),
+      var(--mode-tooltip-trigger-color) 65%,
+      transparent 65%,
+      transparent 100%
+    );
+    background-size: 8px 1px;
+    border: none;
+    content: '';
+    display: block;
+    height: 1px;
+    position: absolute;
+    width: 100%;
+  }
+}
+
+@mixin typography-label($size) {
+  color: var(--mode-typography-label);
+  font-family: var(--lh-label-font-face);
+  font-size: var(--lh-label-font-size-#{$size});
+  font-weight: var(--lh-label-font-weight);
+  letter-spacing: var(--lh-label-letter-spacing);
+  line-height: 1;
+  display: block;
+  text-transform: uppercase;
+  -webkit-font-smoothing: antialiased;
+}
+
+@mixin form-label($type: 'text') {
+  @if $type == 'checkbox' or $type == 'radio' {
+    display: inline-block;
+    font-weight: var(--lh-font-weight-regular);
+  } @else {
+    display: block;
+    font-weight: var(--lh-font-weight-bold);
+
+    @if $type != 'group-legend' {
+      margin-block-start: var(--lh-spacing-4);
+    }
+  }
+
+  font-family: var(--lh-font-family-sans-serif);
+  font-size: var(--lh-font-size-16);
+  color: var(--mode-typography-text);
+  line-height: var(--lh-line-height-1-375);
+  --mode-typography-text: inherit;
+}
+
+@mixin form-help-text {
+  color: var(--mode-form-input-help-text);
+  font-family: var(--lh-font-family-sans-serif);
+  font-size: var(--lh-font-size-12);
+  line-height: var(--lh-line-height-1-333);
+  margin: 0;
+  --mode-typography-text: var(--mode-form-input-help-text);
+}
+
+/* Form error styles */
+@mixin form-error-message {
+  font-family: var(--lh-font-family-sans-serif);
+  font-size: var(--lh-font-size-12);
+  color: var(--mode-form-error-label);
+  display: block;
+  line-height: var(--lh-line-height-1-333);
+  margin-top: var(--lh-spacing-8);
+}
+
+@mixin form-error-styles {
+  &--error {
+    *[class*='__label'],
+    span[class*='__error-message'] {
+      color: var(--mode-form-error-label);
+      --mode-typography-text: var(--mode-form-error-label);
+    }
+
+    input[class*='__control'],
+    textarea[class*='__control'] {
+      box-shadow: 0 0 0 2px var(--mode-form-error-border);
+    }
+
+    input[type='checkbox'],
+    input[type='radio'] {
+      border-color: var(--mode-form-error-border);
+      box-shadow: none;
+    }
+  }
+}
+
+/* Form disabled styles */
+@mixin form-disabled-styles($type: 'text') {
+  &--disabled {
+    *[class*='__label'],
+    span[class*='__error-message'],
+    p[class*='__help-text'] {
+      color: var(--mode-form-input-label-disabled);
+      font-weight: var(--lh-font-weight-regular);
+      --mode-typography-text: var(--mode-form-input-label-disabled);
+    }
+
+    @if ($type != 'toggle') {
+      input:disabled,
+      textarea:disabled {
+        color: var(--mode-form-input-label-disabled);
+        background-color: var(--lh-color-neutral-50);
+
+        @if $type == 'checkbox' or $type == 'radio' {
+          border-color: var(--mode-form-input-border-color-disabled);
+          background-color: var(--radio-checkbox-background-disabled);
+        } @else {
+          box-shadow: 0 0 0 1px var(--mode-form-input-border-color-disabled);
+        }
+
+        &::placeholder {
+          color: var(--input-help-text-disabled-color-mode);
+        }
+      }
+    }
+  }
+}
+
+/* Form widths for text input and textarea */
+@mixin form-control-widths {
+  $widths: (
+    '100': '100%',
+    '75': '75%',
+    '50': '50%',
+  );
+
+  @each $name, $value in $widths {
+    &--width-#{$name} {
+      width: 100%;
+
+      @include breakpoint-min(tablet) {
+        width: #{$value};
+      }
+    }
+  }
+}
+
+@mixin form-checkbox-styles {
+  &__control-wrapper {
+    position: relative;
+  }
+
+  &__control {
+    @include form-input-reset;
+
+    & {
+      border-radius: var(--lh-checkbox-border-radius);
+      width: var(--lh-checkbox-width);
+      height: var(--lh-checkbox-height);
+      border: var(--lh-checkbox-border);
+      min-width: var(--lh-checkbox-width);
+      box-sizing: content-box;
+    }
+  }
+}
+
+@mixin form-radio-styles {
+  &__control {
+    @include form-input-reset;
+
+    & {
+      border-radius: var(--lh-radio-border-radius);
+      width: var(--lh-radio-width);
+      height: var(--lh-radio-height);
+      border: var(--lh-radio-border);
+      min-width: var(--lh-radio-width);
+      margin-top: 2px;
+    }
+
+    &:checked {
+      background-color: var(--mode-color-primary-900);
+      padding: var(--lh-radio-padding);
+      background-clip: content-box;
+    }
+  }
+}
+
+@mixin card-styles {
+  background-color: var(--lh-color-neutral-white);
+  border: 1px solid var(--lh-color-neutral-200);
+  border-radius: var(--lh-radii-md);
+  padding: var(--lh-spacing-16);
+}
+
+@mixin selectable-card-styles($cardType: 'checkbox') {
+  .lh-#{$cardType}-card {
+    --lh-#{$cardType}-border: 1px solid var(--lh-color-neutral-500);
+
+    gap: var(--lh-spacing-24);
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    grid-template-rows: auto auto;
+
+    @include card-styles;
+    @include lh-base-light-mode;
+    @include add-alignment;
+    @include add-spacing;
+
+    &:hover {
+      border-color: transparent;
+      outline: 2px solid var(--lh-color-neutral-200);
+    }
+
+    &--checked {
+      background: var(--lh-color-primary-50);
+      border-color: transparent;
+      outline: 2px solid var(--mode-color-focus);
+
+      &:hover {
+        outline: 2px solid var(--mode-color-focus);
+      }
+    }
+
+    &__control-wrapper {
+      grid-column: 1;
+      grid-row: 1;
+    }
+
+    &__content {
+      --gap: var(--lh-spacing-12);
+      grid-column: span 3; // making the content all columns
+      grid-row: 2;
+    }
+
+    &__media {
+      color: var(--lh-color-neutral-600);
+      display: block;
+      grid-column: -2 / -1;
+      grid-row: 1;
+      justify-self: end;
+
+      @include breakpoint-min(mobile) {
+        max-width: 200px;
+      }
+    }
+
+    // for horizontal layout, the content is between the control and the media
+    &--layout-horizontal {
+      grid-template-rows: auto;
+
+      .lh-#{$cardType}-card__content {
+        grid-column: 2;
+        grid-row: 1;
+      }
+    }
+
+    &--control-position-top-right {
+      .lh-#{$cardType}-card__control-wrapper {
+        grid-column: -2 / -1;
+        justify-self: end;
+      }
+
+      .lh-#{$cardType}-card__media {
+        grid-column: 1;
+        justify-self: start;
+      }
+
+      // for cards without media shift the content to the first column to prevent extra space on the left
+      &.lh-#{$cardType}-card--layout-horizontal:not(.lh-#{$cardType}-card--with-media) .lh-#{$cardType}-card__content {
+        grid-column: 1/3;
+      }
+    }
+
+    &--stack-mobile {
+      @include breakpoint-max(mobile) {
+        grid-template-rows: auto auto;
+
+        .lh-#{$cardType}-card__content {
+          grid-column: span 3;
+          grid-row: 2;
+        }
+      }
+    }
+  }
+}
+
+/**
+ * Mixin for the visually hidden class
+ *  Hides content visually while keeping it accessible to assistive technologies
+ * See: https://www.a11yproject.com/posts/2013-01-11-how-to-hide-content/
+ * See: https://kittygiraudel.com/2016/10/13/css-hide-and-seek/
+**/
+
+@mixin visually-hidden() {
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+  margin: -1px !important;
+  position: absolute !important;
+}
+
+/**
+ * Mixin for adding spacing between elements
+ * Adds margin-block-start to the element and removes it for the host that is the first child
+ */
+@mixin add-spacing() {
+  margin-block-start: var(--gap);
+  margin-block-end: 0;
+
+  & {
+    @at-root :host(:first-child) &:is(:not(.lh-checkbox--first-group-child, .lh-radio--first-group-child)) {
+      --gap: 0;
+    }
+  }
+}
+
+/**
+ * Mixin for adding alignment to the element based on the root css variables that are set up in lh-container
+ * Adds margin-left and margin-right to the element
+ */
+@mixin add-alignment() {
+  margin-left: var(--align-margin-left);
+  margin-right: var(--align-margin-right);
+}
+
+/**
+* Mixin for adding themes
+*/
+@mixin add-themes {
+  /**
+  * theme property styles
+  */
+  $themes: map.merge(map.get(themes.$tokens, 'themes', 'light'), map.get(themes.$tokens, 'themes', 'dark'));
+
+  @each $name, $value in $themes {
+    &--theme-#{$name} {
+      @extend .lh-theme--#{$name};
+    }
+  }
+}
+
+@mixin add-slideout-animations {
+  /* Keyframes for sliding in */
+  @keyframes slideIn {
+    from {
+      transform: translateX(100%);
+      opacity: 0;
+    }
+    to {
+      transform: translateX(0);
+      opacity: 1;
+    }
+  }
+
+  /* Keyframes for sliding out */
+  @keyframes slideOut {
+    from {
+      transform: translateX(0);
+      opacity: 1;
+    }
+    to {
+      transform: translateX(100%);
+      opacity: 0;
+    }
+  }
+}
+
+@mixin add-reverse-slideout-animations {
+  /* Keyframes for sliding in */
+  @keyframes reverseSlideIn {
+    from {
+      transform: translateX(-100%);
+      opacity: 0;
+    }
+    to {
+      transform: translateX(0);
+      opacity: 1;
+    }
+  }
+
+  /* Keyframes for sliding out */
+  @keyframes reverseSlideOut {
+    from {
+      transform: translateX(0);
+      opacity: 1;
+    }
+    to {
+      transform: translateX(-100%);
+      opacity: 0;
+    }
+  }
+}
+
+/**
+* Mixin for adding z-index layers
+*/
+@mixin add-z-index($layer) {
+  // List of layers in the order of z-index
+  $z-layers-names: ('button', 'table-header-column', 'table-header-row', 'dropdown', 'header', 'popup');
+
+  $z-index-val: 100;
+
+  @each $layer-name in $z-layers-names {
+    @if $layer == $layer-name {
+      z-index: $z-index-val;
+    }
+
+    $z-index-val: $z-index-val + 1;
+  }
+}
+
+// adds the fake "box-shadow" effect to the navbar containers
+@mixin header-shadow {
+  &::after {
+    content: '';
+    position: absolute;
+    bottom: -5px;
+    left: 0;
+    height: 5px;
+    background: linear-gradient(180deg, rgba(0, 76, 108, 0.16) 0%, rgba(255, 255, 255, 0) 100%);
+    width: 100%;
+  }
+}
+
+// style badge slot
+@mixin slotted-badge {
+  ::slotted(lh-badge) {
+    display: inline-flex;
+    position: absolute;
+
+    top: 0px;
+    right: 0px;
+
+    --numbered-badge-top: -5px;
+    --numbered-badge-right: -5px;
+  }
+}

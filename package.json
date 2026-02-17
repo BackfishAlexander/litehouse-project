@@ -1,0 +1,50 @@
+{
+  "name": "@bcbsnc/litehouse-demo",
+  "version": "1.0.0",
+  "description": "Litehouse Demo",
+  "type": "module",
+  "main": "./dist/cjs/litehouse-demo.cjs",
+  "module": "./dist/litehouse-demo.js",
+  "exports": {
+    ".": {
+      "import": "./dist/litehouse-demo.js",
+      "require": "./dist/cjs/litehouse-demo.cjs"
+    },
+    "./*": {
+      "import": "./dist/*.js",
+      "require": "./dist/cjs/*.cjs"
+    },
+    "./style.css": {
+      "import": "./dist/style.css",
+      "require": "./dist/style.css"
+    }
+  },
+  "scripts": {
+    "start": "vite serve",
+    "build": "vite build",
+    "build:watch": "vite build --watch",
+    "test": "vitest run",
+    "test:watch": "vitest watch",
+    "test:coverage": "vitest run --coverage",
+    "lint": "eslint src --ext .ts",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@maskito/core": "^5.0.0",
+    "@open-wc/form-control": "^1.0.0",
+    "@open-wc/form-helpers": "^1.0.0",
+    "element-internals-polyfill": "^3.0.2",
+    "lit": "^3.3.1"
+  },
+  "devDependencies": {
+    "@open-wc/testing": "^4.0.0",
+    "@types/node": "^25.0.3",
+    "@vitest/coverage-v8": "^4.0.16",
+    "jsdom": "^27.3.0",
+    "sass": "^1.97.0",
+    "sinon": "^21.0.0",
+    "typescript": "^5.9.3",
+    "vite": "^7.3.0",
+    "vitest": "^4.0.16"
+  }
+}

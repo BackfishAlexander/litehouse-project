@@ -1,0 +1,49 @@
+
+/**
+ * Do not edit directly, this file was auto-generated.
+ * Generated on Wed, 28 Aug 2024 17:35:40 GMT
+ */
+
+$lh-alert-text-info: #000000 !default;
+$lh-alert-text-success: #ffffff !default;
+$lh-alert-text-warning: #000000 !default;
+$lh-alert-text-error: #ffffff !default;
+$lh-alert-background-color-info: #5ecfff !default;
+$lh-alert-background-color-success: #00854e !default;
+$lh-alert-background-color-warning: #f9e719 !default;
+$lh-alert-background-color-error: #cc393b !default;
+$lh-alert-border-radius: 0.5rem !default;
+$lh-alert-padding-top-desktop: 1.5rem !default;
+$lh-alert-padding-top-mobile: 1.5rem !default;
+$lh-alert-padding-bottom-desktop: 1.5rem !default;
+$lh-alert-padding-bottom-mobile: 1.5rem !default;
+$lh-alert-padding-left-desktop: 6rem !default;
+$lh-alert-padding-left-mobile: 1.5rem !default;
+$lh-alert-padding-right-desktop: 6rem !default;
+$lh-alert-padding-right-mobile: 1.5rem !default;
+
+$tokens: (
+  'alert': (
+    'text': (
+      'info': $lh-alert-text-info,
+      'success': $lh-alert-text-success,
+      'warning': $lh-alert-text-warning,
+      'error': $lh-alert-text-error
+    ),
+    'background-color': (
+      'info': $lh-alert-background-color-info,
+      'success': $lh-alert-background-color-success,
+      'warning': $lh-alert-background-color-warning,
+      'error': $lh-alert-background-color-error
+    ),
+    'border-radius': $lh-alert-border-radius,
+    'padding-top-desktop': $lh-alert-padding-top-desktop,
+    'padding-top-mobile': $lh-alert-padding-top-mobile,
+    'padding-bottom-desktop': $lh-alert-padding-bottom-desktop,
+    'padding-bottom-mobile': $lh-alert-padding-bottom-mobile,
+    'padding-left-desktop': $lh-alert-padding-left-desktop,
+    'padding-left-mobile': $lh-alert-padding-left-mobile,
+    'padding-right-desktop': $lh-alert-padding-right-desktop,
+    'padding-right-mobile': $lh-alert-padding-right-mobile
+  )
+);

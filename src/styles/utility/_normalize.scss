@@ -1,0 +1,76 @@
+:host {
+  // Remove default margins
+  // Improve text rendering
+  // Correct the line height in all browsers.
+  * {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  *,
+  *:before,
+  *:after {
+    box-sizing: border-box;
+  }
+
+  html {
+    font-size: 16px;
+  }
+
+  // Remove the gray background on active links in IE 10
+  a {
+    background-color: transparent;
+  }
+
+  sub,
+  sup {
+    position: relative;
+    vertical-align: baseline;
+    font-size: 75%;
+    line-height: 0;
+  }
+
+  sub {
+    bottom: -0.25em;
+  }
+
+  sup {
+    top: -0.5em;
+  }
+
+  img {
+    border-style: none;
+  }
+
+  // Change the font styles in all browsers, and remove the margin in Firefox and Safari.
+  button,
+  input,
+  optgroup,
+  select,
+  textarea {
+    margin: 0;
+    font-family: inherit;
+    font-size: 100%;
+  }
+
+  // Show the overflow in Edge.
+  button,
+  input {
+    overflow: visible;
+  }
+
+  // Correct the inability to style clickable types in iOS and Safari
+  button,
+  [type='button'],
+  [type='reset'],
+  [type='submit'] {
+    -webkit-appearance: none;
+    appearance: none;
+  }
+
+  // Removes spacing between cells in tables
+  table {
+    border-collapse: collapse;
+  }
+}

@@ -1,0 +1,25 @@
+
+/**
+ * Do not edit directly, this file was auto-generated.
+ * Generated on Wed, 28 Aug 2024 17:35:40 GMT
+ */
+
+$lh-loader-size-sm-mobile: 1.5rem !default;
+$lh-loader-size-sm-desktop: 1.5rem !default;
+$lh-loader-size-md-mobile: 3rem !default;
+$lh-loader-size-md-desktop: 3rem !default;
+$lh-loader-size-lg-mobile: 3rem !default;
+$lh-loader-size-lg-desktop: 6rem !default;
+
+$tokens: (
+  'loader': (
+    'size': (
+      'sm-mobile': $lh-loader-size-sm-mobile,
+      'sm-desktop': $lh-loader-size-sm-desktop,
+      'md-mobile': $lh-loader-size-md-mobile,
+      'md-desktop': $lh-loader-size-md-desktop,
+      'lg-mobile': $lh-loader-size-lg-mobile,
+      'lg-desktop': $lh-loader-size-lg-desktop
+    )
+  )
+);

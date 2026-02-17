@@ -1,0 +1,25 @@
+
+/**
+ * Do not edit directly, this file was auto-generated.
+ * Generated on Wed, 28 Aug 2024 17:35:40 GMT
+ */
+
+$lh-icon-size-xs: 1rem !default;
+$lh-icon-size-sm: 1.25rem !default;
+$lh-icon-size-md: 1.5rem !default;
+$lh-icon-size-lg: 2rem !default;
+$lh-icon-size-xl: 3rem !default;
+$lh-icon-size-xxl: 4rem !default;
+
+$tokens: (
+  'icon': (
+    'size': (
+      'xs': $lh-icon-size-xs,
+      'sm': $lh-icon-size-sm,
+      'md': $lh-icon-size-md,
+      'lg': $lh-icon-size-lg,
+      'xl': $lh-icon-size-xl,
+      'xxl': $lh-icon-size-xxl
+    )
+  )
+);

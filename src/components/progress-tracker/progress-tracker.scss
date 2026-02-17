@@ -1,0 +1,124 @@
+@use '@/styles/utility/normalize';
+@use '@/styles/utility/mixins' as *;
+@use 'sass:map';
+
+:host,
+:root {
+  --lh-progress-tracker-wrapper-height: 34px;
+  --lh-progress-tracker-connector-container-min-width: 6px;
+  --lh-progress-tracker-width: 100%;
+
+  --incomplete-border-color-mode: var(--mode-color-primary-800, --lh-color-primary-800);
+  --incomplete-background-color-mode: transparent;
+  --incomplete-color-mode: var(--mode-color-primary-800, --lh-color-primary-800);
+
+  --active-border-color-mode: var(--mode-color-primary-800, --lh-color-primary-800);
+  --active-background-color-mode: var(--mode-color-primary-800, --lh-color-primary-800);
+  --active-color-mode: var(--mode-progress-tracker-active-color);
+
+  --complete-background-color-mode: var(--lh-color-primary-500);
+  --complete-border-color-mode: var(--lh-color-primary-500);
+  --complete-color-mode: var(--lh-color-neutral-white);
+
+  width: var(--lh-progress-tracker-width);
+}
+
+.lh-progress-tracker {
+  align-items: center;
+  display: flex;
+  flex-direction: row;
+  height: var(--lh-progress-tracker-wrapper-height);
+  padding-inline-start: 0;
+  line-height: 0;
+  @include add-spacing;
+}
+
+.lh-progress-tracker__step {
+  align-items: center;
+  border-style: solid;
+  border-width: var(--lh-progress-tracker-border-width);
+  border-radius: 50%;
+  box-sizing: border-box;
+  display: flex;
+  font-family: var(--lh-font-family-sans-serif);
+  font-size: var(--lh-text-font-size-xs);
+  font-weight: var(--lh-font-weight-bold);
+  justify-content: center;
+  min-height: var(--lh-progress-tracker-step-height);
+  min-width: var(--lh-progress-tracker-step-width);
+
+  // styles-only for the icon check-bold
+  .lh-icon {
+    font-size: var(--lh-icon-size-xs);
+    color: var(--lh-color-neutral-white);
+    line-height: inherit;
+  }
+}
+
+// The container for the progress-tracker connector
+.lh-progress-tracker__connector-wrapper {
+  align-items: center;
+  box-sizing: border-box;
+  display: flex;
+  flex-grow: 1;
+  justify-content: center;
+  margin: var(--lh-spacing-8);
+  max-width: var(--lh-progress-tracker-connector-max-width);
+  min-width: var(--lh-progress-tracker-connector-container-min-width);
+}
+
+// Generates the styling for connectors.
+$connector-style: (
+  'incomplete': (
+    'border-top-width': var(--lh-border-width-thin),
+  ),
+  'complete': (
+    'border-top-width': 3px,
+  ),
+);
+
+@each $status, $value in $connector-style {
+  .lh-progress-tracker__connector.lh-progress-tracker--#{$status} {
+    border-bottom-width: var(--lh-border-width-none);
+    border-top-width: map.get($value, 'border-top-width');
+    border-style: solid;
+    height: 0;
+    width: var(--lh-progress-tracker-width);
+  }
+}
+
+/*
+    Generates the styling for statuses of steps and connectors. The following are the status classes available and which objects they correspond to:
+      - .incomplete: Can be used by both steps and connectors
+      - .complete: Can be used by both steps and connectors
+      - .active-step: Can only be used on steps
+  */
+$statuses: (
+  '.lh-progress-tracker--incomplete': 'incomplete',
+  '.lh-progress-tracker--complete': 'complete',
+  '.lh-progress-tracker--active-step': 'active',
+);
+
+@each $statusClass, $value in $statuses {
+  #{$statusClass} {
+    background-color: var(--#{$value}-background-color-mode);
+    border-color: var(--#{$value}-border-color-mode);
+    color: var(--#{$value}-color-mode);
+  }
+}
+
+/*
+    Generates the text alignment classes based on the alignments tokens.
+    Example:
+    .alignment--center {
+      text-align: var(--lh-text-center);
+    }
+  */
+
+$alignments: ('left', 'center', 'right');
+
+@each $value in $alignments {
+  .lh-progress-tracker--alignment-#{$value} {
+    justify-content: var(--lh-align-#{$value});
+  }
+}

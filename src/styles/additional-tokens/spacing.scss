@@ -1,0 +1,21 @@
+/* TODO - figure out how to write spacing (margin, padding, etc.) tokens based on Figma frame */
+:host {
+  --spacer: 4px;
+  --spacer-4: var(--spacer);
+  --spacer-8: calc(var(--spacer) * 2);
+  --spacer-12: calc(var(--spacer) * 3);
+  --spacer-16: calc(var(--spacer) * 4);
+  --spacer-20: calc(var(--spacer) * 5);
+  --spacer-24: calc(var(--spacer) * 6);
+  --spacer-28: calc(var(--spacer) * 7);
+  --spacer-32: calc(var(--spacer) * 8);
+  --spacer-36: calc(var(--spacer) * 9);
+  --spacer-40: calc(var(--spacer) * 10);
+  --spacer-44: calc(var(--spacer) * 11);
+  --spacer-48: calc(var(--spacer) * 12);
+  --spacer-52: calc(var(--spacer) * 13);
+  --spacer-56: calc(var(--spacer) * 14);
+  --spacer-60: calc(var(--spacer) * 15);
+  --spacer-64: calc(var(--spacer) * 16);
+  --spacer-108: calc(var(--spacer) * 27);
+}

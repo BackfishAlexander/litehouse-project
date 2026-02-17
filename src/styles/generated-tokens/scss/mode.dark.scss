@@ -1,0 +1,325 @@
+
+/**
+ * Do not edit directly, this file was auto-generated.
+ * Generated on Mon, 04 Aug 2025 18:26:09 GMT
+ */
+
+$lh-dark-typography-text: #ffffff !default;
+$lh-dark-typography-heading: #ffffff !default;
+$lh-dark-typography-label: #ffffff !default;
+$lh-dark-typography-link: #ffffff !default;
+$lh-dark-form-error-text: #f4cbd1 !default;
+$lh-dark-form-error-label: #f4cbd1 !default;
+$lh-dark-form-error-border: #f4cbd1 !default;
+$lh-dark-form-input-border-color: #ffffff !default;
+$lh-dark-form-input-border-color-disabled: #d1d3d4 !default;
+$lh-dark-form-input-label-disabled: #d1d3d4 !default;
+$lh-dark-form-input-background-disabled: #bfc3c4 !default;
+$lh-dark-form-input-help-text: #f3f4f4 !default;
+$lh-dark-form-input-help-text-disabled: #d1d3d4 !default;
+$lh-dark-form-input-placeholder: #f3f4f4 !default;
+$lh-dark-form-input-icon-color: #ffffff !default;
+$lh-dark-form-input-color-scheme: dark !default;
+$lh-dark-form-toggle-slider-background-on: #ffffff !default;
+$lh-dark-form-toggle-slider-background-off: #006894 !default;
+$lh-dark-form-toggle-slider-border: #ffffff !default;
+$lh-dark-form-toggle-button-background-on: #006894 !default;
+$lh-dark-form-toggle-button-background-off: #ffffff !default;
+$lh-dark-form-button-filled-text: #006894 !default;
+$lh-dark-form-button-filled-hover: #d7f3ff !default;
+$lh-dark-form-button-filled-text-disabled: #45494b !default;
+$lh-dark-form-button-filled-background-disabled: #d1d3d4 !default;
+$lh-dark-form-button-border-color-disabled: #d1d3d4 !default;
+$lh-dark-form-button-label-disabled: #d1d3d4 !default;
+$lh-dark-form-button-background-disabled: #bfc3c4 !default;
+$lh-dark-form-button-outlined-box-shadow-hover: #d7f3ff !default;
+$lh-dark-form-button-text-hover: #d7f3ff !default;
+$lh-dark-form-button-text-disabled: #bfc3c4 !default;
+$lh-dark-form-button-monochrome-color: #ffffff !default;
+$lh-dark-form-button-monochrome-filled-color: #000000 !default;
+$lh-dark-form-select-text-color: #ffffff !default;
+$lh-dark-color-text: #ffffff !default;
+$lh-dark-color-heading: #ffffff !default;
+$lh-dark-color-label: #ffffff !default;
+$lh-dark-color-link: #9be1ff !default;
+$lh-dark-color-focus: #9be1ff !default;
+$lh-dark-color-primary-500: #5ecfff !default;
+$lh-dark-color-primary-800: #ffffff !default;
+$lh-dark-color-primary-900: #ffffff !default;
+$lh-dark-color-neutral-200: #d1d3d4 !default;
+$lh-dark-color-neutral-500: #ffffff !default;
+$lh-dark-color-neutral-600: #ffffff !default;
+$lh-dark-color-neutral-800: #ffffff !default;
+$lh-dark-color-neutral-900: #f3f4f4 !default;
+$lh-dark-color-neutral-white: #111313 !default;
+$lh-dark-color-neutral-black: #ffffff !default;
+$lh-dark-color-success-700: #c3e9d4 !default;
+$lh-dark-color-error-600: #f4cbd1 !default;
+$lh-dark-color-warning-600: #fef8bf !default;
+$lh-dark-color-brand-dark-aster: #ffffff !default;
+$lh-dark-tooltip-text-color: #111313 !default;
+$lh-dark-tooltip-background-color: #f3f4f4 !default;
+$lh-dark-tooltip-trigger-color: #9be1ff !default;
+$lh-dark-progress-tracker-active-color: #006894 !default;
+$lh-dark-loader-color: #ffffff !default;
+$lh-dark-chip-outlined-primary-text: #d7f3ff !default;
+$lh-dark-chip-outlined-primary-border: #d7f3ff !default;
+$lh-dark-chip-outlined-neutral-text: #ffffff !default;
+$lh-dark-chip-outlined-neutral-border: #ffffff !default;
+$lh-dark-chip-outlined-error-text: #f4cbd1 !default;
+$lh-dark-chip-outlined-error-border: #f4cbd1 !default;
+$lh-dark-chip-outlined-success-text: #c3e9d4 !default;
+$lh-dark-chip-outlined-success-border: #c3e9d4 !default;
+$lh-dark-chip-outlined-warning-text: #fef8bf !default;
+$lh-dark-chip-outlined-warning-border: #fef8bf !default;
+$lh-dark-chip-filled-primary-text: #000000 !default;
+$lh-dark-chip-filled-primary-background: #5ecfff !default;
+$lh-dark-chip-filled-neutral-text: #000000 !default;
+$lh-dark-chip-filled-neutral-background: #d1d3d4 !default;
+$lh-dark-chip-filled-error-text: #ffffff !default;
+$lh-dark-chip-filled-error-background: #cc393b !default;
+$lh-dark-chip-filled-success-text: #ffffff !default;
+$lh-dark-chip-filled-success-background: #00854e !default;
+$lh-dark-chip-filled-warning-text: #000000 !default;
+$lh-dark-chip-filled-warning-background: #f9e719 !default;
+$lh-dark-breadcrumb-current: #d1d3d4 !default;
+$lh-dark-breadcrumb-link: #ffffff !default;
+$lh-dark-breadcrumb-clicked: #f3f4f4 !default;
+$lh-dark-breadcrumb-caret: #d1d3d4 !default;
+$lh-dark-pagination-caret-default-color: #ffffff !default;
+$lh-dark-pagination-caret-hover-color: #d7f3ff !default;
+$lh-dark-pagination-caret-disabled-color: #bfc3c4 !default;
+$lh-dark-pagination-page-default-color: #ffffff !default;
+$lh-dark-pagination-page-disabled-color: #ffffff !default;
+$lh-dark-pagination-page-selected-color: #006894 !default;
+$lh-dark-pagination-page-selected-background: #d1d3d4 !default;
+$lh-dark-pagination-page-selected-hover-color: #006894 !default;
+$lh-dark-pagination-page-selected-hover-background: #d7f3ff !default;
+$lh-dark-pagination-slash-default-color: #ffffff !default;
+$lh-dark-badge-background-color: #f4cbd1 !default;
+$lh-dark-avatar-background-color: #ffffff !default;
+$lh-dark-avatar-color: #006894 !default;
+$lh-dark-tabs-text: #ffffff !default;
+$lh-dark-tabs-text-hover: #d7f3ff !default;
+$lh-dark-tabs-active-bar: #ffffff !default;
+$lh-dark-tabs-active-bar-hover: #d7f3ff !default;
+$lh-dark-tabs-separator: #d1d3d4 !default;
+$lh-dark-tabs-caret: #ffffff !default;
+$lh-dark-tabs-caret-hover: #d7f3ff !default;
+$lh-dark-tabs-caret-disabled: #bfc3c4 !default;
+$lh-dark-accordion-text: #ffffff !default;
+$lh-dark-accordion-separator: #bfc3c4 !default;
+$lh-dark-accordion-caret: #ffffff !default;
+$lh-dark-icon-button-color: #ffffff !default;
+$lh-dark-divider-color: #ffffff !default;
+$lh-dark-tile-color-background-theme-white: rgba(255, 255, 255, 0) !default;
+
+$tokens: (
+  'dark': (
+    'typography': (
+      'text': $lh-dark-typography-text,
+      'heading': $lh-dark-typography-heading,
+      'label': $lh-dark-typography-label,
+      'link': $lh-dark-typography-link
+    ),
+    'form': (
+      'error': (
+        'text': $lh-dark-form-error-text,
+        'label': $lh-dark-form-error-label,
+        'border': $lh-dark-form-error-border
+      ),
+      'input': (
+        'border-color': $lh-dark-form-input-border-color,
+        'border-color-disabled': $lh-dark-form-input-border-color-disabled,
+        'label-disabled': $lh-dark-form-input-label-disabled,
+        'background-disabled': $lh-dark-form-input-background-disabled,
+        'help-text': $lh-dark-form-input-help-text,
+        'help-text-disabled': $lh-dark-form-input-help-text-disabled,
+        'placeholder': $lh-dark-form-input-placeholder,
+        'icon-color': $lh-dark-form-input-icon-color,
+        'color-scheme': $lh-dark-form-input-color-scheme
+      ),
+      'toggle': (
+        'slider': (
+          'background-on': $lh-dark-form-toggle-slider-background-on,
+          'background-off': $lh-dark-form-toggle-slider-background-off,
+          'border': $lh-dark-form-toggle-slider-border
+        ),
+        'button': (
+          'background-on': $lh-dark-form-toggle-button-background-on,
+          'background-off': $lh-dark-form-toggle-button-background-off
+        )
+      ),
+      'button': (
+        'filled': (
+          'text': $lh-dark-form-button-filled-text,
+          'hover': $lh-dark-form-button-filled-hover,
+          'text-disabled': $lh-dark-form-button-filled-text-disabled,
+          'background-disabled': $lh-dark-form-button-filled-background-disabled
+        ),
+        'border-color-disabled': $lh-dark-form-button-border-color-disabled,
+        'label-disabled': $lh-dark-form-button-label-disabled,
+        'background-disabled': $lh-dark-form-button-background-disabled,
+        'outlined': (
+          'box-shadow-hover': $lh-dark-form-button-outlined-box-shadow-hover
+        ),
+        'text': (
+          'hover': $lh-dark-form-button-text-hover,
+          'disabled': $lh-dark-form-button-text-disabled
+        ),
+        'monochrome': (
+          'color': $lh-dark-form-button-monochrome-color,
+          'filled-color': $lh-dark-form-button-monochrome-filled-color
+        )
+      ),
+      'select': (
+        'text-color': $lh-dark-form-select-text-color
+      )
+    ),
+    'color': (
+      'text': $lh-dark-color-text,
+      'heading': $lh-dark-color-heading,
+      'label': $lh-dark-color-label,
+      'link': $lh-dark-color-link,
+      'focus': $lh-dark-color-focus,
+      'primary': (
+        '500': $lh-dark-color-primary-500,
+        '800': $lh-dark-color-primary-800,
+        '900': $lh-dark-color-primary-900
+      ),
+      'neutral': (
+        '200': $lh-dark-color-neutral-200,
+        '500': $lh-dark-color-neutral-500,
+        '600': $lh-dark-color-neutral-600,
+        '800': $lh-dark-color-neutral-800,
+        '900': $lh-dark-color-neutral-900,
+        'white': $lh-dark-color-neutral-white,
+        'black': $lh-dark-color-neutral-black
+      ),
+      'success': (
+        '700': $lh-dark-color-success-700
+      ),
+      'error': (
+        '600': $lh-dark-color-error-600
+      ),
+      'warning': (
+        '600': $lh-dark-color-warning-600
+      ),
+      'brand': (
+        'dark-aster': $lh-dark-color-brand-dark-aster
+      )
+    ),
+    'tooltip': (
+      'text-color': $lh-dark-tooltip-text-color,
+      'background-color': $lh-dark-tooltip-background-color,
+      'trigger-color': $lh-dark-tooltip-trigger-color
+    ),
+    'progress-tracker': (
+      'active-color': $lh-dark-progress-tracker-active-color
+    ),
+    'loader': (
+      'color': $lh-dark-loader-color
+    ),
+    'chip': (
+      'outlined': (
+        'primary': (
+          'text': $lh-dark-chip-outlined-primary-text,
+          'border': $lh-dark-chip-outlined-primary-border
+        ),
+        'neutral': (
+          'text': $lh-dark-chip-outlined-neutral-text,
+          'border': $lh-dark-chip-outlined-neutral-border
+        ),
+        'error': (
+          'text': $lh-dark-chip-outlined-error-text,
+          'border': $lh-dark-chip-outlined-error-border
+        ),
+        'success': (
+          'text': $lh-dark-chip-outlined-success-text,
+          'border': $lh-dark-chip-outlined-success-border
+        ),
+        'warning': (
+          'text': $lh-dark-chip-outlined-warning-text,
+          'border': $lh-dark-chip-outlined-warning-border
+        )
+      ),
+      'filled': (
+        'primary': (
+          'text': $lh-dark-chip-filled-primary-text,
+          'background': $lh-dark-chip-filled-primary-background
+        ),
+        'neutral': (
+          'text': $lh-dark-chip-filled-neutral-text,
+          'background': $lh-dark-chip-filled-neutral-background
+        ),
+        'error': (
+          'text': $lh-dark-chip-filled-error-text,
+          'background': $lh-dark-chip-filled-error-background
+        ),
+        'success': (
+          'text': $lh-dark-chip-filled-success-text,
+          'background': $lh-dark-chip-filled-success-background
+        ),
+        'warning': (
+          'text': $lh-dark-chip-filled-warning-text,
+          'background': $lh-dark-chip-filled-warning-background
+        )
+      )
+    ),
+    'breadcrumb': (
+      'current': $lh-dark-breadcrumb-current,
+      'link': $lh-dark-breadcrumb-link,
+      'clicked': $lh-dark-breadcrumb-clicked,
+      'caret': $lh-dark-breadcrumb-caret
+    ),
+    'pagination': (
+      'caret': (
+        'default-color': $lh-dark-pagination-caret-default-color,
+        'hover-color': $lh-dark-pagination-caret-hover-color,
+        'disabled-color': $lh-dark-pagination-caret-disabled-color
+      ),
+      'page': (
+        'default-color': $lh-dark-pagination-page-default-color,
+        'disabled-color': $lh-dark-pagination-page-disabled-color,
+        'selected-color': $lh-dark-pagination-page-selected-color,
+        'selected-background': $lh-dark-pagination-page-selected-background,
+        'selected-hover-color': $lh-dark-pagination-page-selected-hover-color,
+        'selected-hover-background': $lh-dark-pagination-page-selected-hover-background
+      ),
+      'slash': (
+        'default-color': $lh-dark-pagination-slash-default-color
+      )
+    ),
+    'badge': (
+      'background-color': $lh-dark-badge-background-color
+    ),
+    'avatar': (
+      'background-color': $lh-dark-avatar-background-color,
+      'color': $lh-dark-avatar-color
+    ),
+    'tabs': (
+      'text': $lh-dark-tabs-text,
+      'text-hover': $lh-dark-tabs-text-hover,
+      'active-bar': $lh-dark-tabs-active-bar,
+      'active-bar-hover': $lh-dark-tabs-active-bar-hover,
+      'separator': $lh-dark-tabs-separator,
+      'caret': $lh-dark-tabs-caret,
+      'caret-hover': $lh-dark-tabs-caret-hover,
+      'caret-disabled': $lh-dark-tabs-caret-disabled
+    ),
+    'accordion': (
+      'text': $lh-dark-accordion-text,
+      'separator': $lh-dark-accordion-separator,
+      'caret': $lh-dark-accordion-caret
+    ),
+    'icon-button': (
+      'color': $lh-dark-icon-button-color
+    ),
+    'divider': (
+      'color': $lh-dark-divider-color
+    ),
+    'tile': (
+      'color-background-theme-white': $lh-dark-tile-color-background-theme-white
+    )
+  )
+);

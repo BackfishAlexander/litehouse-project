@@ -1,0 +1,38 @@
+@use '@/styles/utility/mixins' as *;
+
+* {
+  font-family: 'BlueRidgeSans', Helvetica, Arial, Helvetica, sans-serif;
+}
+
+@scope (lh-typography, lh-alert, lh-avatar, lh-badge, lh-chip, lh-button, lh-input, lh-checkbox, lh-checkbox-group, lh-checkbox-card, lh-radio-group, lh-radio-card, lh-textarea, lh-header, lh-image, lh-modal, lh-select, lh-toggle, .lh-typography, .lh-alert, .lh-avatar, .lh-badge, .lh-chip, .lh-button, .lh-input, .lh-checkbox, .lh-checkbox-group, .lh-checkbox-card, .lh-radio-group, .lh-radio-card, .lh-textarea, .lh-header, .lh-image, .lh-modal, .lh-select, .lh-slideout, .lh-toggle) {
+  span {
+    @include reset-text;
+  }
+
+  a:any-link:not([class^='lh-']) {
+    color: var(--mode-typography-link);
+    font-size: inherit !important;
+    background-color: transparent;
+    font-weight: inherit;
+    text-decoration: underline;
+  }
+
+  li:not([class^='lh-']) {
+    @include reset-text;
+    font-size: inherit;
+    text-align: left;
+    margin-bottom: var(--lh-spacing-8);
+  }
+
+  strong {
+    font-weight: 700;
+  }
+}
+
+lh-typography[variant='rich-text'] {
+  * ul,
+  * ol {
+    margin-block-start: var(--gap);
+    margin-block-end: 0;
+  }
+}

@@ -1,0 +1,325 @@
+
+/**
+ * Do not edit directly, this file was auto-generated.
+ * Generated on Fri, 05 Dec 2025 20:48:00 GMT
+ */
+
+$lh-light-typography-text: #222425 !default;
+$lh-light-typography-heading: #004c6c !default;
+$lh-light-typography-label: #676d70 !default;
+$lh-light-typography-link: #006894 !default;
+$lh-light-form-error-text: #cc393b !default;
+$lh-light-form-error-label: #cc393b !default;
+$lh-light-form-error-border: #cc393b !default;
+$lh-light-form-input-border-color: #676d70 !default;
+$lh-light-form-input-border-color-disabled: #bfc3c4 !default;
+$lh-light-form-input-label-disabled: #919799 !default;
+$lh-light-form-input-background-disabled: #f9fafa !default;
+$lh-light-form-input-help-text: #676d70 !default;
+$lh-light-form-input-help-text-disabled: #919799 !default;
+$lh-light-form-input-placeholder: #676d70 !default;
+$lh-light-form-input-icon-color: #676d70 !default;
+$lh-light-form-input-color-scheme: normal !default;
+$lh-light-form-toggle-slider-background-on: #006894 !default;
+$lh-light-form-toggle-slider-background-off: #d1d3d4 !default;
+$lh-light-form-toggle-slider-border: #d1d3d4 !default;
+$lh-light-form-toggle-button-background-on: #ffffff !default;
+$lh-light-form-toggle-button-background-off: #ffffff !default;
+$lh-light-form-button-filled-text: #ffffff !default;
+$lh-light-form-button-filled-hover: #004c6c !default;
+$lh-light-form-button-filled-text-disabled: #676d70 !default;
+$lh-light-form-button-filled-background-disabled: #f3f4f4 !default;
+$lh-light-form-button-border-color-disabled: #bfc3c4 !default;
+$lh-light-form-button-label-disabled: #919799 !default;
+$lh-light-form-button-background-disabled: #f3f4f4 !default;
+$lh-light-form-button-outlined-box-shadow-hover: #004c6c !default;
+$lh-light-form-button-text-hover: #004c6c !default;
+$lh-light-form-button-text-disabled: #676d70 !default;
+$lh-light-form-button-monochrome-color: #000000 !default;
+$lh-light-form-button-monochrome-filled-color: #ffffff !default;
+$lh-light-form-select-text-color: #919799 !default;
+$lh-light-color-text: #222425 !default;
+$lh-light-color-heading: #004c6c !default;
+$lh-light-color-label: #676d70 !default;
+$lh-light-color-link: #006894 !default;
+$lh-light-color-focus: #0085bc !default;
+$lh-light-color-primary-500: #00aeef !default;
+$lh-light-color-primary-800: #006894 !default;
+$lh-light-color-primary-900: #004c6c !default;
+$lh-light-color-neutral-200: #d1d3d4 !default;
+$lh-light-color-neutral-500: #919799 !default;
+$lh-light-color-neutral-600: #676d70 !default;
+$lh-light-color-neutral-800: #222425 !default;
+$lh-light-color-neutral-900: #111313 !default;
+$lh-light-color-neutral-white: #ffffff !default;
+$lh-light-color-neutral-black: #000000 !default;
+$lh-light-color-success-700: #07965a !default;
+$lh-light-color-error-600: #cc393b !default;
+$lh-light-color-warning-600: #f7a200 !default;
+$lh-light-color-brand-dark-aster: #542753 !default;
+$lh-light-tooltip-text-color: #ffffff !default;
+$lh-light-tooltip-background-color: #111313 !default;
+$lh-light-tooltip-trigger-color: #0085bc !default;
+$lh-light-progress-tracker-active-color: #ffffff !default;
+$lh-light-loader-color: #00aeef !default;
+$lh-light-chip-outlined-primary-text: #0085bc !default;
+$lh-light-chip-outlined-primary-border: #0085bc !default;
+$lh-light-chip-outlined-neutral-text: #676d70 !default;
+$lh-light-chip-outlined-neutral-border: #676d70 !default;
+$lh-light-chip-outlined-error-text: #cc393b !default;
+$lh-light-chip-outlined-error-border: #cc393b !default;
+$lh-light-chip-outlined-success-text: #07965a !default;
+$lh-light-chip-outlined-success-border: #07965a !default;
+$lh-light-chip-outlined-warning-text: #676d70 !default;
+$lh-light-chip-outlined-warning-border: #f57700 !default;
+$lh-light-chip-filled-primary-text: #000000 !default;
+$lh-light-chip-filled-primary-background: #5ecfff !default;
+$lh-light-chip-filled-neutral-text: #000000 !default;
+$lh-light-chip-filled-neutral-background: #d1d3d4 !default;
+$lh-light-chip-filled-error-text: #ffffff !default;
+$lh-light-chip-filled-error-background: #cc393b !default;
+$lh-light-chip-filled-success-text: #ffffff !default;
+$lh-light-chip-filled-success-background: #00854e !default;
+$lh-light-chip-filled-warning-text: #000000 !default;
+$lh-light-chip-filled-warning-background: #f9e719 !default;
+$lh-light-breadcrumb-current: #676d70 !default;
+$lh-light-breadcrumb-link: #006894 !default;
+$lh-light-breadcrumb-clicked: #004c6c !default;
+$lh-light-breadcrumb-caret: #676d70 !default;
+$lh-light-pagination-caret-default-color: #006894 !default;
+$lh-light-pagination-caret-hover-color: #004c6c !default;
+$lh-light-pagination-caret-disabled-color: #bfc3c4 !default;
+$lh-light-pagination-page-default-color: #006894 !default;
+$lh-light-pagination-page-disabled-color: #006894 !default;
+$lh-light-pagination-page-selected-color: #ffffff !default;
+$lh-light-pagination-page-selected-background: #676d70 !default;
+$lh-light-pagination-page-selected-hover-color: #ffffff !default;
+$lh-light-pagination-page-selected-hover-background: #004c6c !default;
+$lh-light-pagination-slash-default-color: #676d70 !default;
+$lh-light-badge-background-color: #cc393b !default;
+$lh-light-avatar-background-color: #006894 !default;
+$lh-light-avatar-color: #ffffff !default;
+$lh-light-tabs-text: #222425 !default;
+$lh-light-tabs-text-hover: #006894 !default;
+$lh-light-tabs-active-bar: #006894 !default;
+$lh-light-tabs-active-bar-hover: #006894 !default;
+$lh-light-tabs-separator: #d1d3d4 !default;
+$lh-light-tabs-caret: #006894 !default;
+$lh-light-tabs-caret-hover: #004c6c !default;
+$lh-light-tabs-caret-disabled: #676d70 !default;
+$lh-light-accordion-text: #222425 !default;
+$lh-light-accordion-separator: #bfc3c4 !default;
+$lh-light-accordion-caret: #006894 !default;
+$lh-light-icon-button-color: #000000 !default;
+$lh-light-divider-color: #676d70 !default;
+$lh-light-tile-color-background-theme-white: #ffffff !default;
+
+$tokens: (
+  'light': (
+    'typography': (
+      'text': $lh-light-typography-text,
+      'heading': $lh-light-typography-heading,
+      'label': $lh-light-typography-label,
+      'link': $lh-light-typography-link
+    ),
+    'form': (
+      'error': (
+        'text': $lh-light-form-error-text,
+        'label': $lh-light-form-error-label,
+        'border': $lh-light-form-error-border
+      ),
+      'input': (
+        'border-color': $lh-light-form-input-border-color,
+        'border-color-disabled': $lh-light-form-input-border-color-disabled,
+        'label-disabled': $lh-light-form-input-label-disabled,
+        'background-disabled': $lh-light-form-input-background-disabled,
+        'help-text': $lh-light-form-input-help-text,
+        'help-text-disabled': $lh-light-form-input-help-text-disabled,
+        'placeholder': $lh-light-form-input-placeholder,
+        'icon-color': $lh-light-form-input-icon-color,
+        'color-scheme': $lh-light-form-input-color-scheme
+      ),
+      'toggle': (
+        'slider': (
+          'background-on': $lh-light-form-toggle-slider-background-on,
+          'background-off': $lh-light-form-toggle-slider-background-off,
+          'border': $lh-light-form-toggle-slider-border
+        ),
+        'button': (
+          'background-on': $lh-light-form-toggle-button-background-on,
+          'background-off': $lh-light-form-toggle-button-background-off
+        )
+      ),
+      'button': (
+        'filled': (
+          'text': $lh-light-form-button-filled-text,
+          'hover': $lh-light-form-button-filled-hover,
+          'text-disabled': $lh-light-form-button-filled-text-disabled,
+          'background-disabled': $lh-light-form-button-filled-background-disabled
+        ),
+        'border-color-disabled': $lh-light-form-button-border-color-disabled,
+        'label-disabled': $lh-light-form-button-label-disabled,
+        'background-disabled': $lh-light-form-button-background-disabled,
+        'outlined': (
+          'box-shadow-hover': $lh-light-form-button-outlined-box-shadow-hover
+        ),
+        'text': (
+          'hover': $lh-light-form-button-text-hover,
+          'disabled': $lh-light-form-button-text-disabled
+        ),
+        'monochrome': (
+          'color': $lh-light-form-button-monochrome-color,
+          'filled-color': $lh-light-form-button-monochrome-filled-color
+        )
+      ),
+      'select': (
+        'text-color': $lh-light-form-select-text-color
+      )
+    ),
+    'color': (
+      'text': $lh-light-color-text,
+      'heading': $lh-light-color-heading,
+      'label': $lh-light-color-label,
+      'link': $lh-light-color-link,
+      'focus': $lh-light-color-focus,
+      'primary': (
+        '500': $lh-light-color-primary-500,
+        '800': $lh-light-color-primary-800,
+        '900': $lh-light-color-primary-900
+      ),
+      'neutral': (
+        '200': $lh-light-color-neutral-200,
+        '500': $lh-light-color-neutral-500,
+        '600': $lh-light-color-neutral-600,
+        '800': $lh-light-color-neutral-800,
+        '900': $lh-light-color-neutral-900,
+        'white': $lh-light-color-neutral-white,
+        'black': $lh-light-color-neutral-black
+      ),
+      'success': (
+        '700': $lh-light-color-success-700
+      ),
+      'error': (
+        '600': $lh-light-color-error-600
+      ),
+      'warning': (
+        '600': $lh-light-color-warning-600
+      ),
+      'brand': (
+        'dark-aster': $lh-light-color-brand-dark-aster
+      )
+    ),
+    'tooltip': (
+      'text-color': $lh-light-tooltip-text-color,
+      'background-color': $lh-light-tooltip-background-color,
+      'trigger-color': $lh-light-tooltip-trigger-color
+    ),
+    'progress-tracker': (
+      'active-color': $lh-light-progress-tracker-active-color
+    ),
+    'loader': (
+      'color': $lh-light-loader-color
+    ),
+    'chip': (
+      'outlined': (
+        'primary': (
+          'text': $lh-light-chip-outlined-primary-text,
+          'border': $lh-light-chip-outlined-primary-border
+        ),
+        'neutral': (
+          'text': $lh-light-chip-outlined-neutral-text,
+          'border': $lh-light-chip-outlined-neutral-border
+        ),
+        'error': (
+          'text': $lh-light-chip-outlined-error-text,
+          'border': $lh-light-chip-outlined-error-border
+        ),
+        'success': (
+          'text': $lh-light-chip-outlined-success-text,
+          'border': $lh-light-chip-outlined-success-border
+        ),
+        'warning': (
+          'text': $lh-light-chip-outlined-warning-text,
+          'border': $lh-light-chip-outlined-warning-border
+        )
+      ),
+      'filled': (
+        'primary': (
+          'text': $lh-light-chip-filled-primary-text,
+          'background': $lh-light-chip-filled-primary-background
+        ),
+        'neutral': (
+          'text': $lh-light-chip-filled-neutral-text,
+          'background': $lh-light-chip-filled-neutral-background
+        ),
+        'error': (
+          'text': $lh-light-chip-filled-error-text,
+          'background': $lh-light-chip-filled-error-background
+        ),
+        'success': (
+          'text': $lh-light-chip-filled-success-text,
+          'background': $lh-light-chip-filled-success-background
+        ),
+        'warning': (
+          'text': $lh-light-chip-filled-warning-text,
+          'background': $lh-light-chip-filled-warning-background
+        )
+      )
+    ),
+    'breadcrumb': (
+      'current': $lh-light-breadcrumb-current,
+      'link': $lh-light-breadcrumb-link,
+      'clicked': $lh-light-breadcrumb-clicked,
+      'caret': $lh-light-breadcrumb-caret
+    ),
+    'pagination': (
+      'caret': (
+        'default-color': $lh-light-pagination-caret-default-color,
+        'hover-color': $lh-light-pagination-caret-hover-color,
+        'disabled-color': $lh-light-pagination-caret-disabled-color
+      ),
+      'page': (
+        'default-color': $lh-light-pagination-page-default-color,
+        'disabled-color': $lh-light-pagination-page-disabled-color,
+        'selected-color': $lh-light-pagination-page-selected-color,
+        'selected-background': $lh-light-pagination-page-selected-background,
+        'selected-hover-color': $lh-light-pagination-page-selected-hover-color,
+        'selected-hover-background': $lh-light-pagination-page-selected-hover-background
+      ),
+      'slash': (
+        'default-color': $lh-light-pagination-slash-default-color
+      )
+    ),
+    'badge': (
+      'background-color': $lh-light-badge-background-color
+    ),
+    'avatar': (
+      'background-color': $lh-light-avatar-background-color,
+      'color': $lh-light-avatar-color
+    ),
+    'tabs': (
+      'text': $lh-light-tabs-text,
+      'text-hover': $lh-light-tabs-text-hover,
+      'active-bar': $lh-light-tabs-active-bar,
+      'active-bar-hover': $lh-light-tabs-active-bar-hover,
+      'separator': $lh-light-tabs-separator,
+      'caret': $lh-light-tabs-caret,
+      'caret-hover': $lh-light-tabs-caret-hover,
+      'caret-disabled': $lh-light-tabs-caret-disabled
+    ),
+    'accordion': (
+      'text': $lh-light-accordion-text,
+      'separator': $lh-light-accordion-separator,
+      'caret': $lh-light-accordion-caret
+    ),
+    'icon-button': (
+      'color': $lh-light-icon-button-color
+    ),
+    'divider': (
+      'color': $lh-light-divider-color
+    ),
+    'tile': (
+      'color-background-theme-white': $lh-light-tile-color-background-theme-white
+    )
+  )
+);

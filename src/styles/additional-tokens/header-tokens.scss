@@ -1,0 +1,19 @@
+:host,
+:root {
+  --lh-header-box-shadow: 0px 2px 4px 0px rgba(0, 76, 108, 0.16);
+  --lh-header-height-mobile: 64px;
+  --lh-header-height-tablet: 80px;
+  --lh-header-height-desktop: 96px;
+  --lh-header-padding-bottom-mobile: var(--lh-spacing-16);
+  --lh-header-padding-top-mobile: var(--lh-spacing-16);
+  --lh-header-padding-left-mobile: var(--lh-spacing-24);
+  --lh-header-padding-right-mobile: var(--lh-spacing-24);
+  --lh-header-padding-bottom-tablet: var(--lh-spacing-16);
+  --lh-header-padding-top-tablet: var(--lh-spacing-16);
+  --lh-header-padding-left-tablet: var(--lh-spacing-48);
+  --lh-header-padding-right-tablet: var(--lh-spacing-48);
+  --lh-header-padding-bottom-desktop: var(--lh-spacing-24);
+  --lh-header-padding-top-desktop: var(--lh-spacing-24);
+  --lh-header-padding-left-desktop: var(--lh-spacing-96);
+  --lh-header-padding-right-desktop: var(--lh-spacing-96);
+}

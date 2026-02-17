@@ -1,0 +1,177 @@
+
+/**
+ * Do not edit directly, this file was auto-generated.
+ * Generated on Tue, 08 Jul 2025 14:59:48 GMT
+ */
+
+$lh-display-font-face: 'BlueRidge', Georgia, 'Times New Roman', Times, serif !default;
+$lh-display-font-weight: 400 !default;
+$lh-display-color: #004c6c !default;
+$lh-display-margin-top: 2rem !default;
+$lh-display-margin-bottom: 2rem !default;
+$lh-display-letter-spacing: 0em !default;
+$lh-display-transform: none !default;
+$lh-display-line-height-xxxl: 1em !default;
+$lh-display-line-height-xxl: 1.125em !default;
+$lh-display-line-height-xl: 1.125em !default;
+$lh-display-line-height-lg: 1.125em !default;
+$lh-display-line-height-md: 1.125em !default;
+$lh-display-line-height-sm: 1.125em !default;
+$lh-display-line-height-xs: 1.125em !default;
+$lh-display-line-height-xxs: 1.125em !default;
+$lh-display-line-height-xxxs: 1.125em !default;
+$lh-display-font-size-xxxl-desktop: 5rem !default;
+$lh-display-font-size-xxxl-mobile: 3rem !default;
+$lh-display-font-size-xxl-desktop: 4rem !default;
+$lh-display-font-size-xxl-mobile: 2.75rem !default;
+$lh-display-font-size-xl-desktop: 3rem !default;
+$lh-display-font-size-xl-mobile: 2.25rem !default;
+$lh-display-font-size-lg-desktop: 2.5rem !default;
+$lh-display-font-size-lg-mobile: 1.5rem !default;
+$lh-display-font-size-md-desktop: 2.25rem !default;
+$lh-display-font-size-md-mobile: 1.25rem !default;
+$lh-display-font-size-sm-desktop: 2rem !default;
+$lh-display-font-size-sm-mobile: 1.125rem !default;
+$lh-display-font-size-xs-desktop: 1.75rem !default;
+$lh-display-font-size-xs-mobile: 1.125rem !default;
+$lh-display-font-size-xxs-desktop: 1.5rem !default;
+$lh-display-font-size-xxs-mobile: 1.125rem !default;
+$lh-display-font-size-xxxs-desktop: 1.25rem !default;
+$lh-display-font-size-xxxs-mobile: 1.125rem !default;
+$lh-text-font-face: 'BlueRidgeSans', Verdana, Helvetica, Arial, sans-serif !default;
+$lh-text-font-weight: 400 !default;
+$lh-text-color: #222425 !default;
+$lh-text-margin-top: 0rem !default;
+$lh-text-margin-bottom: 1rem !default;
+$lh-text-letter-spacing: 0em !default;
+$lh-text-transform: none !default;
+$lh-text-line-height-xl: 1.333em !default;
+$lh-text-line-height-lg: 1.25em !default;
+$lh-text-line-height-md: 1.333em !default;
+$lh-text-line-height-sm: 1.425em !default;
+$lh-text-line-height-xs: 1.333em !default;
+$lh-text-font-size-xl: 1.5rem !default;
+$lh-text-font-size-lg: 1.125rem !default;
+$lh-text-font-size-md: 1rem !default;
+$lh-text-font-size-sm: 0.875rem !default;
+$lh-text-font-size-xs: 0.75rem !default;
+$lh-label-font-face: 'BlueRidgeSans', Verdana, Helvetica, Arial, sans-serif !default;
+$lh-label-font-weight: 700 !default;
+$lh-label-color: #676d70 !default;
+$lh-label-margin-top: 0rem !default;
+$lh-label-margin-bottom: 1rem !default;
+$lh-label-letter-spacing: 0.06em !default;
+$lh-label-transform: uppercase !default;
+$lh-label-line-height-lg: 1.375em !default;
+$lh-label-line-height-md: 1.425em !default;
+$lh-label-line-height-sm: 1.333em !default;
+$lh-label-font-size-lg: 1rem !default;
+$lh-label-font-size-md: 0.875rem !default;
+$lh-label-font-size-sm: 0.75rem !default;
+$lh-label-font-size-xs: 0.625rem !default;
+
+$tokens: (
+  'typography': (
+    'display': (
+      'font-face': $lh-display-font-face,
+      'font-weight': $lh-display-font-weight,
+      'color': $lh-display-color,
+      'margin-top': $lh-display-margin-top,
+      'margin-bottom': $lh-display-margin-bottom,
+      'letter-spacing': $lh-display-letter-spacing,
+      'transform': $lh-display-transform,
+      'line-height': (
+        'xxxl': $lh-display-line-height-xxxl,
+        'xxl': $lh-display-line-height-xxl,
+        'xl': $lh-display-line-height-xl,
+        'lg': $lh-display-line-height-lg,
+        'md': $lh-display-line-height-md,
+        'sm': $lh-display-line-height-sm,
+        'xs': $lh-display-line-height-xs,
+        'xxs': $lh-display-line-height-xxs,
+        'xxxs': $lh-display-line-height-xxxs
+      ),
+      'font-size': (
+        'xxxl': (
+          'desktop': $lh-display-font-size-xxxl-desktop,
+          'mobile': $lh-display-font-size-xxxl-mobile
+        ),
+        'xxl': (
+          'desktop': $lh-display-font-size-xxl-desktop,
+          'mobile': $lh-display-font-size-xxl-mobile
+        ),
+        'xl': (
+          'desktop': $lh-display-font-size-xl-desktop,
+          'mobile': $lh-display-font-size-xl-mobile
+        ),
+        'lg': (
+          'desktop': $lh-display-font-size-lg-desktop,
+          'mobile': $lh-display-font-size-lg-mobile
+        ),
+        'md': (
+          'desktop': $lh-display-font-size-md-desktop,
+          'mobile': $lh-display-font-size-md-mobile
+        ),
+        'sm': (
+          'desktop': $lh-display-font-size-sm-desktop,
+          'mobile': $lh-display-font-size-sm-mobile
+        ),
+        'xs': (
+          'desktop': $lh-display-font-size-xs-desktop,
+          'mobile': $lh-display-font-size-xs-mobile
+        ),
+        'xxs': (
+          'desktop': $lh-display-font-size-xxs-desktop,
+          'mobile': $lh-display-font-size-xxs-mobile
+        ),
+        'xxxs': (
+          'desktop': $lh-display-font-size-xxxs-desktop,
+          'mobile': $lh-display-font-size-xxxs-mobile
+        )
+      )
+    ),
+    'text': (
+      'font-face': $lh-text-font-face,
+      'font-weight': $lh-text-font-weight,
+      'color': $lh-text-color,
+      'margin-top': $lh-text-margin-top,
+      'margin-bottom': $lh-text-margin-bottom,
+      'letter-spacing': $lh-text-letter-spacing,
+      'transform': $lh-text-transform,
+      'line-height': (
+        'xl': $lh-text-line-height-xl,
+        'lg': $lh-text-line-height-lg,
+        'md': $lh-text-line-height-md,
+        'sm': $lh-text-line-height-sm,
+        'xs': $lh-text-line-height-xs
+      ),
+      'font-size': (
+        'xl': $lh-text-font-size-xl,
+        'lg': $lh-text-font-size-lg,
+        'md': $lh-text-font-size-md,
+        'sm': $lh-text-font-size-sm,
+        'xs': $lh-text-font-size-xs
+      )
+    ),
+    'label': (
+      'font-face': $lh-label-font-face,
+      'font-weight': $lh-label-font-weight,
+      'color': $lh-label-color,
+      'margin-top': $lh-label-margin-top,
+      'margin-bottom': $lh-label-margin-bottom,
+      'letter-spacing': $lh-label-letter-spacing,
+      'transform': $lh-label-transform,
+      'line-height': (
+        'lg': $lh-label-line-height-lg,
+        'md': $lh-label-line-height-md,
+        'sm': $lh-label-line-height-sm
+      ),
+      'font-size': (
+        'lg': $lh-label-font-size-lg,
+        'md': $lh-label-font-size-md,
+        'sm': $lh-label-font-size-sm,
+        'xs': $lh-label-font-size-xs
+      )
+    )
+  )
+);

@@ -1,0 +1,73 @@
+import { Meta, Canvas, Story, ArgTypes } from '@storybook/addon-docs/blocks';
+import * as ProgressTrackerStories from './progress-tracker.stories';
+
+<Meta title="Components/ProgressTracker" of={ProgressTrackerStories} />
+
+# Progress Tracker
+
+The `lh-progress-tracker` component is used to convey progress through numbered steps. Often used in multi-step forms.
+
+<ArgTypes exclude={['activeStep']} />
+
+## Usage
+
+- This component does not have a default slot.
+- Use the following markup to show the progress tracker on a page:
+
+<Canvas
+  of={ProgressTrackerStories.Usage}
+  story={{
+    inline: false,
+  }}
+  sourceState="shown"
+/>
+
+## Active step
+
+- The `active-step` attribute shows the current step that the progress-tracker is on.
+- It is set to zero by default.
+- If the value is either zero or greater than the total number of steps, then all steps in the progress-tracker will be marked incomplete.
+
+<Canvas
+  layout="center"
+  of={ProgressTrackerStories.ActiveSteps}
+  story={{
+    inline: false,
+  }}
+/>
+
+## Alignment
+
+- The `alignment` attribute aligns the progress-tracker either left, center, or right.
+
+<Canvas
+  layout="center"
+  of={ProgressTrackerStories.Alignments}
+  story={{
+    inline: false,
+  }}
+/>
+
+## Steps
+
+- The `steps` attribute sets the number of steps in the progress-tracker.
+
+<Canvas
+  layout="center"
+  of={ProgressTrackerStories.Steps}
+  story={{
+    inline: false,
+  }}
+/>
+
+## Complete
+
+- The `complete` attribute marks all steps in the progress-tracker as completed.
+
+<Canvas
+  layout="center"
+  of={ProgressTrackerStories.Complete}
+  story={{
+    inline: false,
+  }}
+/>

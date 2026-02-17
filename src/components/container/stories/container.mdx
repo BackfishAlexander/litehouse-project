@@ -1,0 +1,275 @@
+import { Meta, Canvas, Story, ArgTypes } from '@storybook/addon-docs/blocks';
+import * as ContainerStories from './container.stories';
+
+<Meta title="Components/Container" of={ContainerStories} />
+
+# Container
+
+The `lh-container` component is used to provide a layout wrapper for other Litehouse components.
+
+<ArgTypes
+  exclude={[
+    'marginBottom',
+    'marginTop',
+    'paddingBottom',
+    'paddingTop',
+    'contentWidth',
+    'minHeight',
+    `'context-id'`,
+    'contextId',
+  ]}
+/>
+
+## Usage
+
+- Containers are to be used for controlling spacing between and around components, background and component colors, and alignment of components.
+- Containers are NOT meant for layout and positioning of content. To organize the layout and positioning of content, [see Grid component](../?path=/docs/components-grid--overview).
+- Use the default slot to add other Litehouse components or HTML markup.
+
+<Canvas
+  of={ContainerStories.Usage}
+  story={{
+    inline: false,
+  }}
+  sourceState="shown"
+/>
+
+## Analytics
+
+- The `lh-container` component establishes an analytics context for all nested components.
+- This context is configured by setting the `context-id` attribute on the container. The `context-id` is not automatically generated and must be manually set.
+- See more information about [Analytics](?path=/docs/foundations-analytics--overview).
+
+## Alignment
+
+- The `alignment` attribute aligns the content within the container.
+- Options:
+  - `left`
+  - `center`
+  - `right`
+
+<Canvas
+  of={ContainerStories.Alignments}
+  story={{
+    inline: false,
+  }}
+/>
+
+## Content width
+
+- The `content-width` attribute sets the maximum width of the content within the container on a desktop breakpoint.
+- All widths will stretch to 100% when in mobile view.
+- Options:
+  - `xxl`: 1440px
+  - `xl`: 1260px
+  - `lg`: 1080px
+  - `md`: 900px
+  - `sm`: 720px
+  - `xs`: 540px
+  - `xxs`: 360px
+  - `fluid`: 100%
+
+<Canvas
+  of={ContainerStories.ContentWidth}
+  story={{
+    inline: false,
+  }}
+/>
+
+## Gutters
+
+- **Deprecation Notice: The options for this attribute, along with their pixel values, will be updated in version 5. In addition to documenting these changes in our upcoming version 5 Migration Guide, we will provide an upgrade script that will correctly map the old version 4 options to the new version 5 options.**
+- **Deprecation Notice: This default of this attribute will change to "none" in version 5. The upgrade script will NOT map any default gutters (meaning, gutters attribute is not set), neither from version 4 nor to version 5**
+- The `gutters` attribute provides left and right padding in the container.
+- Gutters add horizontal padding to the container itself, not to the container content. On desktop viewports, this padding may not be visually noticeable.
+- Options:
+  - `none`: 0px
+  - `tight`: 16px
+  - `medium`: 24px
+  - `default`: 32px
+  - `loose`: 64px
+
+<Canvas
+  of={ContainerStories.Gutters}
+  story={{
+    inline: false,
+  }}
+/>
+
+## Margin top
+
+- **Deprecation Notice: The options for this attribute, along with their pixel values, will be updated in version 5. These changes will be documented in our upcoming version 5 Migration Guide.**
+- The `margin-top` attribute sets the top margin outside of the container.
+- Options:
+  - `xl`:
+    - **desktop**: 96px;
+    - **tablet**: 72px;
+    - **mobile**: 64px
+  - `lg`:
+    - **desktop**: 72px;
+    - **tablet**: 64px;
+    - **mobile**: 48px
+  - `md`:
+    - **desktop**: 64px;
+    - **tablet**: 48px;
+    - **mobile**: 32px
+  - `sm`:
+    - **desktop**: 32px;
+    - **tablet**: 24px;
+    - **mobile**: 16px
+  - `xs`:
+    - **desktop**: 24px;
+    - **tablet**: 16px;
+    - **mobile**: 8px
+  - `xxs`:
+    - **desktop**: 16px;
+    - **tablet**: 8px;
+    - **mobile**: 4px
+  - `none`: 0px
+
+<Canvas
+  of={ContainerStories.MarginTop}
+  story={{
+    inline: false,
+  }}
+/>
+
+## Margin bottom
+
+- **Deprecation Notice: The options for this attribute, along with their pixel values, will be updated in version 5. These changes will be documented in our upcoming version 5 Migration Guide.**
+- The `margin-bottom` attribute sets the bottom margin outside of the container.
+- Options are the same as in [margin-top](#margin-top).
+
+<Canvas
+  of={ContainerStories.MarginBottom}
+  story={{
+    inline: false,
+  }}
+/>
+
+## Padding top
+
+- **Deprecation Notice: The options for this attribute, along with their pixel values, will be updated in version 5. These changes will be documented in our upcoming version 5 Migration Guide.**
+- The `padding-top` attribute sets the top padding within the container.
+- Options are the same as in [margin-top](#margin-top).
+
+<Canvas
+  of={ContainerStories.PaddingTop}
+  story={{
+    inline: false,
+  }}
+/>
+
+## Padding bottom
+
+- **Deprecation Notice: The options for this attribute, along with their pixel values, will be updated in version 5. These changes will be documented in our upcoming version 5 Migration Guide.**
+- The `padding-bottom` attribute sets the bottom padding within the container.
+- Options are the same as in [margin-top](#margin-top).
+
+<Canvas
+  of={ContainerStories.PaddingBottom}
+  story={{
+    inline: false,
+  }}
+/>
+
+## Themes
+
+- The `theme` attribute sets the theme of the container.
+- Background color, text color, and other component colors will change depending on the chosen theme.
+- **Note:** Gradient themes will be removed in v5.0.0.
+
+<Canvas
+  of={ContainerStories.Themes}
+  story={{
+    inline: false,
+  }}
+/>
+
+## Width
+
+- **NOTE: this attribute is now deprecated and will be removed in v5.0.0. Please update to using the `content-width` attribute instead. If both attributes are used (though this is NOT recommended) then `content-width` attribute will take precedence.**
+- The <code>width</code> property sets the maximum width of the content within the container.
+- All widths will stretch to 100% when in mobile view.
+
+<Canvas
+  of={ContainerStories.Width}
+  story={{
+    inline: false,
+  }}
+/>
+
+## Min Height
+
+- The `min-height` attribute is used to set the minimum height of the container.
+- This can be used when the largest padding does not achieve the desired container height.
+- Content within the container will be vertically centered.
+- **NOTE**: This attribute will not apply to mobile viewport.
+
+<Canvas
+  of={ContainerStories.MinHeight}
+  story={{
+    inline: false,
+  }}
+/>
+
+## Spacing
+
+- **Deprecation Notice: The options for this attribute, along with their pixel values, will be updated in version 5. In addition to documenting these changes in our upcoming version 5 Migration Guide, we will provide an upgrade script that will correctly map the old version 4 options to the new version 5 options.**
+- The `spacing` attribute defines the top block margin for all Litehouse components nested within a container. This margin does not apply to the first component within the container (however, it will apply to the first component's children).
+- Spacing will pass through grid and grid items; however spacing will not apply to the first element within a grid item if the grid is the first element in the Container.
+- Spacing will not pass through other container-like components (such as Card, Modal, and Slideout).
+- Any component that is not nested within an `lh-container` or another div with a spacing class will not have any default margin applied.
+- When multiple containers are nested within a parent container, the `spacing` attribute is applied to each nested container, adding top margin to all except the first. If containers are wrapped in custom markup, the containers that are the first child of their parent will not receive inherited spacing. See [Nesting Containers](#nesting-containers) example.
+- Options:
+  - `loose`: 32px
+  - `default`: 24px
+  - `tight`: 16px
+  - `extra-tight`: 8px
+  - `none`: 0px
+
+<Canvas
+  of={ContainerStories.Spacing}
+  story={{
+    inline: false,
+  }}
+/>
+
+## Inherit
+
+- The `inherit` attribute will inherit all attributes from the closest parent container.
+- This is useful to prevent redeclaring attributes, such as theme and spacing, on nested containers.
+- Declaring attributes on the child container will override inherited styles.
+- If there is no parent container, the attributes' defaults will be used.
+- If an inherited parent container's theme is a gradient then the child container's theme will be transparent to prevent disruption/resetting of the gradient flow.
+
+<Canvas
+  of={ContainerStories.Inherit}
+  story={{
+    inline: false,
+  }}
+/>
+
+## Overlay
+
+- The `overlay` attribute adds a pattern overlay to the container's background.
+- The `overlay` attribute is only applicable to containers with a theme of `primary-dark` or `primary-extra-dark`.
+
+<Canvas
+  of={ContainerStories.Overlay}
+  story={{
+    inline: false,
+  }}
+/>
+
+## Nesting Containers
+
+- You may find a need to have a container nested inside another container. To do so, utilize the `content-width` attribute on the outer container to control the width of the inner container.
+- You can also utilize the `padding-top`/`-bottom,` `margin-top`/`-bottom`, and `gutters` attributes to control the spacing around the inner container.
+
+<Canvas
+  of={ContainerStories.NestingContainers}
+  story={{
+    inline: false,
+  }}
+/>

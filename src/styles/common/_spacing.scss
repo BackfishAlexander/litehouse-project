@@ -1,0 +1,22 @@
+@use '@/styles/utility/mixins' as *;
+
+:host,
+:root {
+  --gap: 0;
+}
+
+// styles-only classes for the spacing utility
+@each $spacing in ('loose', 'extra-tight', 'tight', 'default') {
+  .lh-spacing-#{$spacing} {
+    display: block;
+    @include add-spacing;
+
+    &:first-child {
+      margin-block-start: 0;
+    }
+  }
+
+  .lh-spacing-#{$spacing} > * + * {
+    --gap: var(--lh-spacing-row-gap-#{$spacing});
+  }
+}

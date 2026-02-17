@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Litehouse Demo</title>
+    <style>
+      body {
+        margin: 0;
+        padding: 20px;
+        background: #f5f5f5;
+      }
+      .demo-section {
+        background: white;
+        padding: 30px;
+        margin-bottom: 30px;
+        border-radius: 8px;
+        box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+      }
+      h1 {
+        color: #333;
+        margin-bottom: 10px;
+      }
+      h2 {
+        color: #666;
+        margin-top: 0;
+        margin-bottom: 20px;
+      }
+      .component-demo {
+        margin: 20px 0;
+        padding: 20px;
+        background: #fafafa;
+        border-radius: 4px;
+      }
+      .component-title {
+        font-weight: 600;
+        margin-bottom: 15px;
+        color: #333;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Litehouse Components Playground</h1>
+
+    <div class="demo-section">
+      <div class="component-title">Button Component</div>
+      <div class="component-demo">
+        <lh-button variant="filled" size="md">Filled Button</lh-button>
+        <lh-button variant="outlined" size="md">Outlined Button</lh-button>
+        <lh-button variant="text" size="md">Text Button</lh-button>
+      </div>
+
+      <div class="component-demo">
+        <lh-button variant="filled" size="lg" icon="arrow-right">Large Button with Icon</lh-button>
+        <lh-button variant="outlined" size="sm" icon="check-bold" icon-position="left">Small Button</lh-button>
+      </div>
+    </div>
+
+    <div class="demo-section">
+      <div class="component-title">Progress Tracker Component</div>
+      <div class="component-demo">
+        <lh-progress-tracker steps="4" active-step="0" alignment="center"></lh-progress-tracker>
+      </div>
+
+      <div class="component-demo">
+        <lh-progress-tracker steps="4" active-step="2" alignment="center"></lh-progress-tracker>
+       
+      </div>
+
+      <div class="component-demo">
+        <lh-progress-tracker steps="4" complete alignment="center"></lh-progress-tracker>
+        
+      </div>
+    </div>
+    <script type="module" src="/src/index.ts"></script>
+  </body>
+</html>

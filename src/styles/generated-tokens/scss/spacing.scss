@@ -1,0 +1,83 @@
+
+/**
+ * Do not edit directly, this file was auto-generated.
+ * Generated on Wed, 11 Jun 2025 17:54:40 GMT
+ */
+
+$lh-spacing-row-gap-tight: 1rem !default;
+$lh-spacing-row-gap-extra-tight: 0.5rem !default;
+$lh-spacing-row-gap-default: 1.5rem !default;
+$lh-spacing-row-gap-loose: 2rem !default;
+$lh-spacing-column-gap-extra-tight: 0.5rem !default;
+$lh-spacing-column-gap-tight: 1rem !default;
+$lh-spacing-column-gap-default: 1.5rem !default;
+$lh-spacing-column-gap-loose: 2rem !default;
+$lh-spacing-column-gap-extra-loose: 4rem !default;
+$lh-spacing-vertical-xl-desktop: 6rem !default;
+$lh-spacing-vertical-xl-tablet: 4.5rem !default;
+$lh-spacing-vertical-xl-mobile: 4rem !default;
+$lh-spacing-vertical-lg-desktop: 4.5rem !default;
+$lh-spacing-vertical-lg-tablet: 4rem !default;
+$lh-spacing-vertical-lg-mobile: 3rem !default;
+$lh-spacing-vertical-md-desktop: 4rem !default;
+$lh-spacing-vertical-md-tablet: 3rem !default;
+$lh-spacing-vertical-md-mobile: 2rem !default;
+$lh-spacing-vertical-sm-desktop: 2rem !default;
+$lh-spacing-vertical-sm-tablet: 1.5rem !default;
+$lh-spacing-vertical-sm-mobile: 1rem !default;
+$lh-spacing-vertical-xs-desktop: 1.5rem !default;
+$lh-spacing-vertical-xs-tablet: 1rem !default;
+$lh-spacing-vertical-xs-mobile: 0.5rem !default;
+$lh-spacing-vertical-xxs-desktop: 1rem !default;
+$lh-spacing-vertical-xxs-tablet: 0.5rem !default;
+$lh-spacing-vertical-xxs-mobile: 0.25rem !default;
+
+$tokens: (
+  'spacing': (
+    'row-gap': (
+      'tight': $lh-spacing-row-gap-tight,
+      'extra-tight': $lh-spacing-row-gap-extra-tight,
+      'default': $lh-spacing-row-gap-default,
+      'loose': $lh-spacing-row-gap-loose
+    ),
+    'column-gap': (
+      'extra-tight': $lh-spacing-column-gap-extra-tight,
+      'tight': $lh-spacing-column-gap-tight,
+      'default': $lh-spacing-column-gap-default,
+      'loose': $lh-spacing-column-gap-loose,
+      'extra-loose': $lh-spacing-column-gap-extra-loose
+    ),
+    'vertical': (
+      'xl': (
+        'desktop': $lh-spacing-vertical-xl-desktop,
+        'tablet': $lh-spacing-vertical-xl-tablet,
+        'mobile': $lh-spacing-vertical-xl-mobile
+      ),
+      'lg': (
+        'desktop': $lh-spacing-vertical-lg-desktop,
+        'tablet': $lh-spacing-vertical-lg-tablet,
+        'mobile': $lh-spacing-vertical-lg-mobile
+      ),
+      'md': (
+        'desktop': $lh-spacing-vertical-md-desktop,
+        'tablet': $lh-spacing-vertical-md-tablet,
+        'mobile': $lh-spacing-vertical-md-mobile
+      ),
+      'sm': (
+        'desktop': $lh-spacing-vertical-sm-desktop,
+        'tablet': $lh-spacing-vertical-sm-tablet,
+        'mobile': $lh-spacing-vertical-sm-mobile
+      ),
+      'xs': (
+        'desktop': $lh-spacing-vertical-xs-desktop,
+        'tablet': $lh-spacing-vertical-xs-tablet,
+        'mobile': $lh-spacing-vertical-xs-mobile
+      ),
+      'xxs': (
+        'desktop': $lh-spacing-vertical-xxs-desktop,
+        'tablet': $lh-spacing-vertical-xxs-tablet,
+        'mobile': $lh-spacing-vertical-xxs-mobile
+      )
+    )
+  )
+);

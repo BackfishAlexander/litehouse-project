@@ -1,0 +1,144 @@
+/**
+  * Themes
+  * --mode-background-color  - background color
+**/
+@use '@/styles/utility/mixins' as *;
+
+// Defaults
+:root {
+  @include generate-css-variables();
+  --mode-background-color: var(--lh-color-neutral-white);
+  --select-background-color: var(--lh-color-neutral-white);
+  --toggle-slider-background-color-mode: var(--lh-color-neutral-200);
+  --toggle-slider-border-color-mode: var(--lh-color-neutral-200);
+  --toggle-slider-hover-background-color-mode: var(--lh-color-neutral-300);
+  --toggle-slider-hover-border-color-mode: var(--lh-color-neutral-300);
+  --toggle-slider-disabled-background-color-mode: var(--lh-color-neutral-100);
+  --toggle-slider-disabled-border-color-mode: var(--lh-color-neutral-100);
+  --toggle-slider-on-background-color-mode: var(--lh-color-primary-800);
+  --toggle-slider-on-border-color-mode: var(--lh-color-primary-800);
+  --toggle-slider-on-hover-background-color-mode: var(--lh-color-primary-900);
+  --toggle-slider-on-hover-border-color-mode: var(--lh-color-primary-900);
+  --toggle-button-background-color-mode: var(--lh-color-neutral-white);
+  --toggle-button-hover-background-color-mode: var(--lh-color-neutral-white);
+  --toggle-button-on-background-color-mode: var(--lh-color-neutral-white);
+  --toggle-button-on-hover-background-color-mode: var(--lh-color-neutral-white);
+  --toggle-button-disabled-background-color-mode: var(--lh-color-neutral-white);
+  --button-filled-background-color-mode: var(--lh-color-primary-800);
+  --button-filled-text-color-mode: var(--lh-color-neutral-white);
+  --button-filled-hover-color-mode: var(--lh-color-primary-900);
+  --button-outlined-box-shadow-color-mode: var(--lh-color-primary-800);
+  --button-outlined-hover-box-shadow-color-mode: var(--lh-color-primary-900);
+  --button-text-color-mode: var(--lh-color-primary-800);
+  --button-hover-text-color-mode: var(--lh-color-primary-900);
+  --button-disabled-text-color-mode: var(--lh-color-neutral-600);
+  --button-filled-disabled-text-color-mode: var(--lh-color-neutral-600);
+  --button-filled-disabled-background-color-mode: var(--lh-color-neutral-100);
+
+  --modal-backdrop-color: var(--lh-color-neutral-900);
+
+  --icon-button-color-mode: var(--lh-color-neutral-black);
+
+  --avatar-background-color: var(--lh-color-primary-500);
+
+  --radio-checkbox-background-disabled: var(--lh-color-neutral-100);
+  --radio-disabled-checked-box-shadow: inset 0px 0px 0px 3px var(--lh-color-neutral-100);
+
+  --mode-progress-bar-color: var(--lh-light-color-brand-dark-aster, #ffffff);
+}
+
+.lh-mode--light {
+  @include lh-base-light-mode;
+}
+
+.lh-mode--dark {
+  @include lh-base-dark-mode;
+}
+
+.lh-theme--white {
+  --mode-background-color: var(--lh-color-neutral-white);
+  @include lh-base-light-mode;
+}
+
+.lh-theme--transparent {
+  --mode-background-color: transparent;
+  --mode-avatar-outline-color: var(--lh-color-neutral-white); // adding this to fix the color on the some backgrounds
+}
+
+.lh-theme--neutral-light {
+  --mode-background-color: var(--lh-themes-light-neutral-light);
+  --select-background-color: var(--lh-color-neutral-50);
+  @include lh-base-light-mode;
+}
+
+.lh-theme--primary-light-gradient {
+  --mode-background-color: var(--lh-color-gradient-primary-light);
+  --select-background-color: var(--lh-color-gradient-primary-light);
+  --mode-avatar-outline-color: var(--lh-color-neutral-white); // adding this to fix the color on some backgrounds
+  @include lh-base-light-mode;
+}
+
+.lh-theme--primary-light-gradient-bottom {
+  --mode-background-color: var(--lh-color-gradient-primary-light-bottom);
+  --select-background-color: var(--lh-color-gradient-primary-light-bottom);
+  --mode-avatar-outline-color: var(--lh-color-neutral-white); // adding this to fix the color on some backgrounds
+  @include lh-base-light-mode;
+}
+
+.lh-theme--primary-light {
+  --mode-background-color: var(--lh-themes-light-primary-light);
+  --select-background-color: var(--lh-color-primary-50);
+  @include lh-base-light-mode;
+}
+
+.lh-theme--primary-dark {
+  --mode-background-color: var(--lh-themes-dark-primary-dark);
+  --select-background-color: var(--lh-color-primary-800);
+  @include lh-base-dark-mode;
+}
+
+.lh-theme--primary-extra-dark {
+  --mode-background-color: var(--lh-themes-dark-primary-extra-dark);
+  --select-background-color: var(--lh-color-primary-900);
+  @include lh-base-dark-mode;
+}
+
+.lh-theme--secondary-light-gradient {
+  --mode-background-color: var(--lh-color-gradient-secondary-light);
+  --select-background-color: var(--lh-color-gradient-secondary-light);
+  --mode-avatar-outline-color: var(--lh-color-neutral-white); // adding this to fix the color on some backgrounds
+  @include lh-base-light-mode;
+}
+
+.lh-theme--secondary-light {
+  --mode-background-color: var(--lh-color-secondary-50);
+  --select-background-color: var(--lh-color-secondary-50);
+  @include lh-base-light-mode;
+}
+
+.lh-theme--secondary-dark {
+  --mode-background-color: var(--lh-themes-dark-secondary-dark);
+  --select-background-color: var(--lh-themes-dark-secondary-dark);
+  @include lh-base-dark-mode;
+}
+
+.lh-theme--brand-one-dark {
+  --mode-background-color: var(--lh-themes-dark-brand-one-dark);
+  --select-background-color: var(--lh-themes-dark-brand-one-dark);
+  @include lh-base-dark-mode;
+}
+
+.lh-theme--brand-two-dark {
+  --mode-background-color: var(--lh-themes-dark-brand-two-dark);
+  --select-background-color: var(--lh-themes-dark-brand-two-dark);
+  @include lh-base-dark-mode;
+}
+
+// Keeping this commented for future use
+
+// Redefine light themes within dark mode
+// [data-lh-mode='dark'] {
+//   .lh-theme-white {
+//     @include lh-base-dark-mode;
+//   }
+// }

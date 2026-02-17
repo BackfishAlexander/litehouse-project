@@ -1,0 +1,235 @@
+
+/**
+ * Do not edit directly, this file was auto-generated.
+ * Generated on Tue, 08 Jul 2025 14:59:48 GMT
+ */
+
+$lh-animation-fast-ease-in: 300ms ease-in 0 !default;
+$lh-animation-fast-ease-out: 300ms ease-out 0 !default;
+$lh-font-weight-light: 300 !default;
+$lh-font-weight-regular: 400 !default;
+$lh-font-weight-medium: 500 !default;
+$lh-font-weight-semibold: 600 !default;
+$lh-font-weight-bold: 700 !default;
+$lh-font-family-serif: 'BlueRidge', Georgia, 'Times New Roman', Times, serif !default;
+$lh-font-family-sans-serif: 'BlueRidgeSans', Verdana, Helvetica, Arial, sans-serif !default;
+$lh-font-size-10: 0.625rem !default;
+$lh-font-size-12: 0.75rem !default;
+$lh-font-size-14: 0.875rem !default;
+$lh-font-size-16: 1rem !default;
+$lh-font-size-18: 1.125rem !default;
+$lh-font-size-20: 1.25rem !default;
+$lh-font-size-24: 1.5rem !default;
+$lh-font-size-28: 1.75rem !default;
+$lh-font-size-32: 2rem !default;
+$lh-font-size-36: 2.25rem !default;
+$lh-font-size-40: 2.5rem !default;
+$lh-font-size-44: 2.75rem !default;
+$lh-font-size-48: 3rem !default;
+$lh-font-size-64: 4rem !default;
+$lh-font-size-80: 5rem !default;
+$lh-font-size-84: 5.25rem !default;
+$lh-border-width-none: 0px !default;
+$lh-border-width-thin: 1px !default;
+$lh-border-width-thick: 2px !default;
+$lh-border-radius-xs: 5px !default;
+$lh-border-radius-sm: 10px !default;
+$lh-border-radius-md: 20px !default;
+$lh-border-radius-lg: 50px !default;
+$lh-border-radius-xl: 300px !default;
+$lh-radii-xxs: 0.125rem !default;
+$lh-radii-xs: 0.25rem !default;
+$lh-radii-sm: 0.5rem !default;
+$lh-radii-md: 0.75rem !default;
+$lh-radii-lg: 1.5rem !default;
+$lh-radii-xl: 3rem !default;
+$lh-line-height-1: 1em !default;
+$lh-line-height-1-125: 1.125em !default;
+$lh-line-height-1-25: 1.25em !default;
+$lh-line-height-1-333: 1.333em !default;
+$lh-line-height-1-375: 1.375em !default;
+$lh-line-height-1-425: 1.425em !default;
+$lh-line-height-1-5: 1.5em !default;
+$lh-letter-spacing-normal: 0em !default;
+$lh-letter-spacing-loose: 0.06em !default;
+$lh-align-left: left !default;
+$lh-align-center: center !default;
+$lh-align-right: right !default;
+$lh-align-justify: justify !default;
+$lh-width-920: 920px !default;
+$lh-width-1224: 1224px !default;
+$lh-width-1440: 1440px !default;
+$lh-spacing-0: 0rem !default;
+$lh-spacing-2: 0.125rem !default;
+$lh-spacing-4: 0.25rem !default;
+$lh-spacing-8: 0.5rem !default;
+$lh-spacing-12: 0.75rem !default;
+$lh-spacing-14: 0.875rem !default;
+$lh-spacing-16: 1rem !default;
+$lh-spacing-18: 1.125rem !default;
+$lh-spacing-20: 1.25rem !default;
+$lh-spacing-22: 1.375rem !default;
+$lh-spacing-24: 1.5rem !default;
+$lh-spacing-28: 1.75rem !default;
+$lh-spacing-32: 2rem !default;
+$lh-spacing-36: 2.25rem !default;
+$lh-spacing-40: 2.5rem !default;
+$lh-spacing-48: 3rem !default;
+$lh-spacing-56: 3.5rem !default;
+$lh-spacing-64: 4rem !default;
+$lh-spacing-72: 4.5rem !default;
+$lh-spacing-80: 5rem !default;
+$lh-spacing-88: 5.5rem !default;
+$lh-spacing-96: 6rem !default;
+$lh-spacing-base: 0.25rem !default;
+$lh-breakpoint-mobile-min: 0px !default;
+$lh-breakpoint-mobile-max: 767px !default;
+$lh-breakpoint-tablet-min: 768px !default;
+$lh-breakpoint-tablet-max: 1023px !default;
+$lh-breakpoint-desktop-min: 1024px !default;
+$lh-breakpoint-desktop-max: 1440px !default;
+$lh-shadow-xs: 0px 1px 2px 0px rgba(0, 76, 108, 0.16) !default;
+$lh-shadow-sm: 0px 2px 4px 0px rgba(0, 76, 108, 0.16) !default;
+$lh-shadow-focus-sm: 0px 0px 0px 2px rgba(155, 225, 255, 1) !default;
+$lh-shadow-focus-md: 0px 0px 0px 4px rgba(155, 225, 255, 1) !default;
+$lh-shadow-md: 0px 4px 8px 0px rgba(0, 76, 108, 0.16) !default;
+$lh-shadow-lg: 0px 8px 16px 0px rgba(0, 76, 108, 0.08) !default;
+$lh-shadow-xl: 0px 16px 32px 0px rgba(0, 76, 108, 0.08) !default;
+$lh-shadow-xxl: 0px 24px 48px 0px rgba(0, 76, 108, 0.08) !default;
+$lh-shadow-xxxl: 0px 32px 64px 0px rgba(0, 76, 108, 0.08) !default;
+
+$tokens: (
+  'primitives': (
+    'animation': (
+      'fast-ease-in': $lh-animation-fast-ease-in,
+      'fast-ease-out': $lh-animation-fast-ease-out
+    ),
+    'font weight': (
+      'light': $lh-font-weight-light,
+      'regular': $lh-font-weight-regular,
+      'medium': $lh-font-weight-medium,
+      'semibold': $lh-font-weight-semibold,
+      'bold': $lh-font-weight-bold
+    ),
+    'font family': (
+      'serif': $lh-font-family-serif,
+      'sans-serif': $lh-font-family-sans-serif
+    ),
+    'font size': (
+      '10': $lh-font-size-10,
+      '12': $lh-font-size-12,
+      '14': $lh-font-size-14,
+      '16': $lh-font-size-16,
+      '18': $lh-font-size-18,
+      '20': $lh-font-size-20,
+      '24': $lh-font-size-24,
+      '28': $lh-font-size-28,
+      '32': $lh-font-size-32,
+      '36': $lh-font-size-36,
+      '40': $lh-font-size-40,
+      '44': $lh-font-size-44,
+      '48': $lh-font-size-48,
+      '64': $lh-font-size-64,
+      '80': $lh-font-size-80,
+      '84': $lh-font-size-84
+    ),
+    'border': (
+      'width': (
+        'none': $lh-border-width-none,
+        'thin': $lh-border-width-thin,
+        'thick': $lh-border-width-thick
+      ),
+      'radius': (
+        'xs': $lh-border-radius-xs,
+        'sm': $lh-border-radius-sm,
+        'md': $lh-border-radius-md,
+        'lg': $lh-border-radius-lg,
+        'xl': $lh-border-radius-xl
+      )
+    ),
+    'radii': (
+      'xxs': $lh-radii-xxs,
+      'xs': $lh-radii-xs,
+      'sm': $lh-radii-sm,
+      'md': $lh-radii-md,
+      'lg': $lh-radii-lg,
+      'xl': $lh-radii-xl
+    ),
+    'line height': (
+      '1': $lh-line-height-1,
+      '1_125': $lh-line-height-1-125,
+      '1_25': $lh-line-height-1-25,
+      '1_333': $lh-line-height-1-333,
+      '1_375': $lh-line-height-1-375,
+      '1_425': $lh-line-height-1-425,
+      '1_5': $lh-line-height-1-5
+    ),
+    'letter spacing': (
+      'normal': $lh-letter-spacing-normal,
+      'loose': $lh-letter-spacing-loose
+    ),
+    'align': (
+      'left': $lh-align-left,
+      'center': $lh-align-center,
+      'right': $lh-align-right,
+      'justify': $lh-align-justify
+    ),
+    'width': (
+      '920': $lh-width-920,
+      '1224': $lh-width-1224,
+      '1440': $lh-width-1440
+    ),
+    'spacing': (
+      '0': $lh-spacing-0,
+      '2': $lh-spacing-2,
+      '4': $lh-spacing-4,
+      '8': $lh-spacing-8,
+      '12': $lh-spacing-12,
+      '14': $lh-spacing-14,
+      '16': $lh-spacing-16,
+      '18': $lh-spacing-18,
+      '20': $lh-spacing-20,
+      '22': $lh-spacing-22,
+      '24': $lh-spacing-24,
+      '28': $lh-spacing-28,
+      '32': $lh-spacing-32,
+      '36': $lh-spacing-36,
+      '40': $lh-spacing-40,
+      '48': $lh-spacing-48,
+      '56': $lh-spacing-56,
+      '64': $lh-spacing-64,
+      '72': $lh-spacing-72,
+      '80': $lh-spacing-80,
+      '88': $lh-spacing-88,
+      '96': $lh-spacing-96,
+      'base': $lh-spacing-base
+    ),
+    'breakpoint': (
+      'mobile': (
+        'min': $lh-breakpoint-mobile-min,
+        'max': $lh-breakpoint-mobile-max
+      ),
+      'tablet': (
+        'min': $lh-breakpoint-tablet-min,
+        'max': $lh-breakpoint-tablet-max
+      ),
+      'desktop': (
+        'min': $lh-breakpoint-desktop-min,
+        'max': $lh-breakpoint-desktop-max
+      )
+    ),
+    'shadow': (
+      'xs': $lh-shadow-xs,
+      'sm': $lh-shadow-sm,
+      'focus': (
+        'sm': $lh-shadow-focus-sm,
+        'md': $lh-shadow-focus-md
+      ),
+      'md': $lh-shadow-md,
+      'lg': $lh-shadow-lg,
+      'xl': $lh-shadow-xl,
+      'xxl': $lh-shadow-xxl,
+      'xxxl': $lh-shadow-xxxl
+    )
+  )
+);

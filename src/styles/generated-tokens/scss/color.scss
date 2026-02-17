@@ -1,0 +1,241 @@
+
+/**
+ * Do not edit directly, this file was auto-generated.
+ * Generated on Thu, 30 Oct 2025 15:41:15 GMT
+ */
+
+$lh-color-neutral-50: #f9fafa !default;
+$lh-color-neutral-100: #f3f4f4 !default;
+$lh-color-neutral-200: #d1d3d4 !default;
+$lh-color-neutral-300: #bfc3c4 !default;
+$lh-color-neutral-400: #a2a7a9 !default;
+$lh-color-neutral-500: #919799 !default;
+$lh-color-neutral-600: #676d70 !default;
+$lh-color-neutral-700: #45494b !default;
+$lh-color-neutral-800: #222425 !default;
+$lh-color-neutral-900: #111313 !default;
+$lh-color-neutral-white: #ffffff !default;
+$lh-color-neutral-black: #000000 !default;
+$lh-color-primary-50: #ebf9ff !default;
+$lh-color-primary-100: #d7f3ff !default;
+$lh-color-primary-200: #9be1ff !default;
+$lh-color-primary-300: #5ecfff !default;
+$lh-color-primary-400: #0eb8ff !default;
+$lh-color-primary-500: #00aeef !default;
+$lh-color-primary-600: #00a1e5 !default;
+$lh-color-primary-700: #0085bc !default;
+$lh-color-primary-800: #006894 !default;
+$lh-color-primary-900: #004c6c !default;
+$lh-color-secondary-50: #def3f3 !default;
+$lh-color-secondary-100: #ace1df !default;
+$lh-color-secondary-200: #71cecb !default;
+$lh-color-secondary-300: #29bab5 !default;
+$lh-color-secondary-400: #00aaa3 !default;
+$lh-color-secondary-500: #009a91 !default;
+$lh-color-secondary-600: #008d83 !default;
+$lh-color-secondary-700: #007d72 !default;
+$lh-color-secondary-800: #006d63 !default;
+$lh-color-secondary-900: #005045 !default;
+$lh-color-success-50: #e6f6ed !default;
+$lh-color-success-100: #c3e9d4 !default;
+$lh-color-success-200: #9cdbb8 !default;
+$lh-color-success-300: #71ce9c !default;
+$lh-color-success-400: #4ec387 !default;
+$lh-color-success-500: #1db872 !default;
+$lh-color-success-600: #14a967 !default;
+$lh-color-success-700: #07965a !default;
+$lh-color-success-800: #00854e !default;
+$lh-color-success-900: #006538 !default;
+$lh-color-warning-50: #fefce5 !default;
+$lh-color-warning-100: #fef8bf !default;
+$lh-color-warning-200: #fcf395 !default;
+$lh-color-warning-300: #fbee69 !default;
+$lh-color-warning-400: #f9e944 !default;
+$lh-color-warning-500: #f9e719 !default;
+$lh-color-warning-600: #f8d311 !default;
+$lh-color-warning-700: #f8bb03 !default;
+$lh-color-warning-800: #f7a200 !default;
+$lh-color-warning-900: #f57700 !default;
+$lh-color-error-50: #faeaed !default;
+$lh-color-error-100: #f4cbd1 !default;
+$lh-color-error-200: #de979a !default;
+$lh-color-error-300: #ce7174 !default;
+$lh-color-error-400: #d65355 !default;
+$lh-color-error-500: #db413d !default;
+$lh-color-error-600: #cc393b !default;
+$lh-color-error-700: #bb3034 !default;
+$lh-color-error-800: #ae2a2e !default;
+$lh-color-error-900: #a01f22 !default;
+$lh-color-decorative-umber: #a45e4c !default;
+$lh-color-decorative-brown: #be9769 !default;
+$lh-color-decorative-light-brown: #d6ac75 !default;
+$lh-color-decorative-tan: #e4c8a4 !default;
+$lh-color-decorative-bright-orange: #ff7f50 !default;
+$lh-color-decorative-orange: #e18c59 !default;
+$lh-color-decorative-light-orange: #ffc28c !default;
+$lh-color-decorative-yellow: #ffde47 !default;
+$lh-color-decorative-red: #ba2b2b !default;
+$lh-color-decorative-warm-gray: #cac0bd !default;
+$lh-color-decorative-taupe: #a89f9a !default;
+$lh-color-decorative-dolphin: #92989f !default;
+$lh-color-decorative-brown-gray: #6e6c6c !default;
+$lh-color-decorative-space-gray: #4a4c50 !default;
+$lh-color-decorative-slate-gray: #484b4f !default;
+$lh-color-decorative-dark-purple: #6d0c6f !default;
+$lh-color-decorative-purple: #bb56bd !default;
+$lh-color-decorative-dark-navy: #00415c !default;
+$lh-color-decorative-navy: #004a6e !default;
+$lh-color-decorative-blue: #008bce !default;
+$lh-color-decorative-bright-blue: #00b0f1 !default;
+$lh-color-decorative-sky-blue: #c6e9fc !default;
+$lh-color-decorative-ice-blue: #cbfaff !default;
+$lh-color-decorative-teal: #00809e !default;
+$lh-color-decorative-neon-pink: #fe217e !default;
+$lh-color-gradient-primary-light: linear-gradient(196.71deg, #ffffff 8.17%, #ebf9ff 50.59%) !default;
+$lh-color-gradient-primary-light-bottom: linear-gradient(180deg, #ebf9ff 0%, #ffffff 100%) !default;
+$lh-color-gradient-secondary-light: linear-gradient(196.71deg, #ffffff 8.17%, #def3f3 50.59%) !default;
+$lh-color-gradient-primary-dark: linear-gradient(65.66deg, #004c6c 7.66%, #00aeef 80.4%) !default;
+$lh-color-gradient-secondary-dark: linear-gradient(65.66deg, #006d63 7.66%, #009a91 80.4%) !default;
+$lh-color-gradient-primary-bright: linear-gradient(235.94deg, #00aeef 49.8%, #d7f3ff 96.01%) !default;
+$lh-color-gradient-secondary-bright: linear-gradient(235.94deg, #29bab5 49.8%, #ace1df 96.01%) !default;
+$lh-color-gradient-multi-bright: linear-gradient(230.24deg, #0085bc 4.63%, #00aeef 44.78%, #0085bc 86.21%) !default;
+$lh-color-brand-light-aster: #e1bae0 !default;
+$lh-color-brand-light-clay: #e2b29d !default;
+$lh-color-brand-light-pine: #a7cab4 !default;
+$lh-color-brand-extra-light-sky: #d7f0f9 !default;
+$lh-color-brand-dark-aster: #542753 !default;
+$lh-color-brand-dark-clay: #933810 !default;
+$lh-color-brand-dark-pine: #226139 !default;
+$lh-color-brand-dark-sky: #17759f !default;
+$lh-color-brand-dark-sun: #9c6e21 !default;
+$lh-color-brand-sea: #00465e !default;
+$lh-color-brand-dogwood: #f8f5f1 !default;
+
+$tokens: (
+  'color': (
+    'neutral': (
+      '50': $lh-color-neutral-50,
+      '100': $lh-color-neutral-100,
+      '200': $lh-color-neutral-200,
+      '300': $lh-color-neutral-300,
+      '400': $lh-color-neutral-400,
+      '500': $lh-color-neutral-500,
+      '600': $lh-color-neutral-600,
+      '700': $lh-color-neutral-700,
+      '800': $lh-color-neutral-800,
+      '900': $lh-color-neutral-900,
+      'white': $lh-color-neutral-white,
+      'black': $lh-color-neutral-black
+    ),
+    'primary': (
+      '50': $lh-color-primary-50,
+      '100': $lh-color-primary-100,
+      '200': $lh-color-primary-200,
+      '300': $lh-color-primary-300,
+      '400': $lh-color-primary-400,
+      '500': $lh-color-primary-500,
+      '600': $lh-color-primary-600,
+      '700': $lh-color-primary-700,
+      '800': $lh-color-primary-800,
+      '900': $lh-color-primary-900
+    ),
+    'secondary': (
+      '50': $lh-color-secondary-50,
+      '100': $lh-color-secondary-100,
+      '200': $lh-color-secondary-200,
+      '300': $lh-color-secondary-300,
+      '400': $lh-color-secondary-400,
+      '500': $lh-color-secondary-500,
+      '600': $lh-color-secondary-600,
+      '700': $lh-color-secondary-700,
+      '800': $lh-color-secondary-800,
+      '900': $lh-color-secondary-900
+    ),
+    'success': (
+      '50': $lh-color-success-50,
+      '100': $lh-color-success-100,
+      '200': $lh-color-success-200,
+      '300': $lh-color-success-300,
+      '400': $lh-color-success-400,
+      '500': $lh-color-success-500,
+      '600': $lh-color-success-600,
+      '700': $lh-color-success-700,
+      '800': $lh-color-success-800,
+      '900': $lh-color-success-900
+    ),
+    'warning': (
+      '50': $lh-color-warning-50,
+      '100': $lh-color-warning-100,
+      '200': $lh-color-warning-200,
+      '300': $lh-color-warning-300,
+      '400': $lh-color-warning-400,
+      '500': $lh-color-warning-500,
+      '600': $lh-color-warning-600,
+      '700': $lh-color-warning-700,
+      '800': $lh-color-warning-800,
+      '900': $lh-color-warning-900
+    ),
+    'error': (
+      '50': $lh-color-error-50,
+      '100': $lh-color-error-100,
+      '200': $lh-color-error-200,
+      '300': $lh-color-error-300,
+      '400': $lh-color-error-400,
+      '500': $lh-color-error-500,
+      '600': $lh-color-error-600,
+      '700': $lh-color-error-700,
+      '800': $lh-color-error-800,
+      '900': $lh-color-error-900
+    ),
+    'decorative': (
+      'umber': $lh-color-decorative-umber,
+      'brown': $lh-color-decorative-brown,
+      'light-brown': $lh-color-decorative-light-brown,
+      'tan': $lh-color-decorative-tan,
+      'bright-orange': $lh-color-decorative-bright-orange,
+      'orange': $lh-color-decorative-orange,
+      'light-orange': $lh-color-decorative-light-orange,
+      'yellow': $lh-color-decorative-yellow,
+      'red': $lh-color-decorative-red,
+      'warm-gray': $lh-color-decorative-warm-gray,
+      'taupe': $lh-color-decorative-taupe,
+      'dolphin': $lh-color-decorative-dolphin,
+      'brown-gray': $lh-color-decorative-brown-gray,
+      'space-gray': $lh-color-decorative-space-gray,
+      'slate-gray': $lh-color-decorative-slate-gray,
+      'dark-purple': $lh-color-decorative-dark-purple,
+      'purple': $lh-color-decorative-purple,
+      'dark-navy': $lh-color-decorative-dark-navy,
+      'navy': $lh-color-decorative-navy,
+      'blue': $lh-color-decorative-blue,
+      'bright-blue': $lh-color-decorative-bright-blue,
+      'sky-blue': $lh-color-decorative-sky-blue,
+      'ice-blue': $lh-color-decorative-ice-blue,
+      'teal': $lh-color-decorative-teal,
+      'neon-pink': $lh-color-decorative-neon-pink
+    ),
+    'gradient': (
+      'primary-light': $lh-color-gradient-primary-light,
+      'primary-light-bottom': $lh-color-gradient-primary-light-bottom,
+      'secondary-light': $lh-color-gradient-secondary-light,
+      'primary-dark': $lh-color-gradient-primary-dark,
+      'secondary-dark': $lh-color-gradient-secondary-dark,
+      'primary-bright': $lh-color-gradient-primary-bright,
+      'secondary-bright': $lh-color-gradient-secondary-bright,
+      'multi-bright': $lh-color-gradient-multi-bright
+    ),
+    'brand': (
+      'light-aster': $lh-color-brand-light-aster,
+      'light-clay': $lh-color-brand-light-clay,
+      'light-pine': $lh-color-brand-light-pine,
+      'extra-light-sky': $lh-color-brand-extra-light-sky,
+      'dark-aster': $lh-color-brand-dark-aster,
+      'dark-clay': $lh-color-brand-dark-clay,
+      'dark-pine': $lh-color-brand-dark-pine,
+      'dark-sky': $lh-color-brand-dark-sky,
+      'dark-sun': $lh-color-brand-dark-sun,
+      'sea': $lh-color-brand-sea,
+      'dogwood': $lh-color-brand-dogwood
+    )
+  )
+);

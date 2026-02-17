@@ -1,0 +1,130 @@
+import { Meta, Canvas, Story, ArgTypes } from '@storybook/addon-docs/blocks';
+import * as IconButtonStories from './icon-button.stories';
+
+<Meta title="Components/Icon Button" of={IconButtonStories} />
+
+# Icon Button
+
+Icon button is used for buttons that show an icon in place of a text label.
+
+<ArgTypes exclude={['accessibleLabel', 'preventDefaultNavigation', 'analyticsId']} />
+
+## Usage
+
+- This component does not include a default slot.
+- The `accessible-label` attribute is mandatory for accessibility.
+- The `icon` attribute accepts the name of the desired icon as a string.
+- The icon button is also compatible with the `lh-button-group` component.
+
+<Canvas
+  of={IconButtonStories.UsageComponent}
+  story={{
+    inline: false,
+  }}
+  sourceState="shown"
+/>
+
+## Analytics
+
+- **Note:** The `bcncanalytics` attribute will be deprecated in v5.0.0. Please use `analytics-id` going forward.
+- The `lh-icon-button` component automatically generates an `analytics-id` attribute for tracking user interactions.
+- **Analytics generation requirements:**
+  - `accessible-label` attribute **must** be present.
+  - `lh-icon-button` **must** be used nested inside a container component OR a `lh-container` component with a `context-id` attribute.
+
+- Developers can manually populate the `analytics-id` to override the auto-generated value.
+- See more information about the `analytics-id` attribute in the [Analytics documentation](?path=/docs/foundations-analytics--overview).
+
+## Icon
+
+- The icon button can utilize every icon in the library.
+- `icon` uses the same values as the `name` attribute in the icon component. See [All icons with names](../?path=/docs/components-icon--overview#all-icons-with-names) for more details.
+- The more commonly used icons will be:
+  - `x` : <lh-icon name="x" size="xs"></lh-icon>
+  - `list` : <lh-icon name="list" size="xs"></lh-icon>
+  - One of the social media icons : <lh-icon name="facebook-logo" size="xs"></lh-icon>, <lh-icon name="x-logo" size="xs"></lh-icon>, <lh-icon name="youtube-logo" size="xs"></lh-icon>, etc.
+
+## Size
+
+- Icon buttons can be resized using the `size` attribute.
+- The available sizes are:
+  - `sm`
+  - `md`
+  - `lg`
+
+```html
+<lh-icon-button icon="x" size="lg"></lh-icon-button>
+```
+
+<Canvas
+  layout="center"
+  of={IconButtonStories.Sizes}
+  story={{
+    inline: false,
+  }}
+/>
+
+## Href
+
+- If the `href` attribute is provided, the icon button will be rendered as a link pointing to this href URL.
+- This can be used in tandem with the `target` attribute.
+- Adding the `prevent-default-navigation` attribute will block the component from performing the default navigation. This can be used to integrate with [client-side routing](?path=/docs/getting-started-vue-applications--overview#client-side-routing).
+
+<Canvas
+  layout="center"
+  of={IconButtonStories.Href}
+  story={{
+    inline: false,
+  }}
+/>
+
+## Target
+
+- The `target` attribute provides a target for the following:
+  - a link, which must be used with an `href` attribute
+  - a modal, which must be used with a `modal-id` attribute
+  - a slideout, which must be used with a `slideout-id` attribute
+
+<Canvas
+  layout="center"
+  of={IconButtonStories.Target}
+  story={{
+    inline: false,
+  }}
+/>
+
+## Slot: Badge
+
+- The `badge` slot expects an `lh-badge` component. See the [`lh-badge` component](?path=/docs/components-badge--overview) for more information.
+- When a numbered badge is present, its value will be programmatically appended to the `accessible-label`.
+
+<Canvas
+  layout="center"
+  of={IconButtonStories.SlotBadge}
+  story={{
+    inline: false,
+  }}
+/>
+
+## Accessibility
+
+- The maximum length of `accessible-label` is 125 characters.
+- The `accessible-label` attribute is required to ensure accessibility. It provides a descriptive label for the icon button, which assistive technologies will use to narrate its purpose.
+- Since the icon button does not have a default slot for text, the `accessible-label` attribute is essential for conveying the button's interactive function to users who rely on screen readers.
+
+  ```html
+  <lh-icon-button icon="x" accessible-label="Close window"></lh-icon-button>
+  ```
+
+- To use an icon button for navigation, add the `href` attribute to render it as a link. Without `href`, the icon button will render as a `<button>` and cannot be used for navigation.
+- Icons that should never be used within links (unless there is no environment workaround):
+  - arrow-clockwise
+  - dots-three-vertical
+  - dots-three
+  - eye/show
+  - hide
+  - list
+  - plus
+  - sliders
+  - x
+  - x-circle

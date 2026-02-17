@@ -1,0 +1,342 @@
+@use '@/styles/utility/mixins' as *;
+@use '@/components/icon-button/icon-button' as *;
+
+@mixin size--medium-styles {
+  border-radius: var(--lh-radii-sm);
+  font-size: var(--lh-font-size-16);
+  gap: 4px;
+  line-height: var(--lh-line-height-1-375);
+  padding: var(--lh-spacing-8) var(--lh-spacing-16);
+
+  &.lh-button--variant-text {
+    padding: 0 var(--lh-spacing-6);
+  }
+
+  // styles-only for the icon font
+  .lh-icon {
+    font-size: var(--lh-icon-size-sm);
+  }
+
+  // adjust the padding for the icon position
+  &.lh-button--icon-position-left:not(.lh-button--variant-text) {
+    padding-left: var(--lh-spacing-12);
+    padding-right: var(--lh-spacing-16);
+  }
+
+  &.lh-button--icon-position-right:not(.lh-button--variant-text) {
+    padding-left: var(--lh-spacing-16);
+    padding-right: var(--lh-spacing-12);
+  }
+}
+
+@mixin size--small-styles {
+  border-radius: var(--lh-radii-sm);
+  font-size: var(--lh-font-size-14);
+  gap: 4px;
+  line-height: var(--lh-line-height-1-425);
+  padding: var(--lh-spacing-4) var(--lh-spacing-12);
+
+  &.lh-button--variant-text {
+    padding: 0;
+  }
+
+  // styles-only for the icon font
+  .lh-icon {
+    font-size: var(--lh-icon-size-xs);
+  }
+
+  // adjust the padding for the icon position
+  &.lh-button--icon-position-left:not(.lh-button--variant-text) {
+    padding-left: var(--lh-spacing-8);
+    padding-right: var(--lh-spacing-12);
+  }
+
+  &.lh-button--icon-position-right:not(.lh-button--variant-text) {
+    padding-left: var(--lh-spacing-12);
+    padding-right: var(--lh-spacing-8);
+  }
+}
+
+:host([full-width]) {
+  width: 100%;
+}
+
+:host([full-width-on-mobile]) {
+  @include breakpoint-max(mobile) {
+    width: 100%;
+  }
+}
+
+.lh-icon-button__button__with-badge {
+  --badge-outline-offset: var(--lh-spacing-12);
+
+  span {
+    position: relative;
+    right: var(--lh-spacing-2);
+    top: var(--lh-spacing-2);
+  }
+}
+
+.lh-button {
+  -webkit-font-smoothing: antialiased;
+  align-items: center;
+  border: none;
+  box-sizing: border-box;
+  display: inline-flex;
+  font-family: var(--lh-font-family-sans-serif);
+  font-weight: var(--lh-font-weight-bold);
+  height: fit-content;
+  text-decoration: none;
+  width: fit-content;
+
+  @include add-spacing;
+
+  .lh-icon {
+    display: flex;
+  }
+
+  span {
+    text-align: var(--text-align);
+  }
+
+  /**
+  * variant styles
+  */
+
+  &--variant-outlined,
+  &--variant-text {
+    background-color: transparent;
+    color: var(--mode-button-cta-color, var(--mode-color-primary-800));
+  }
+
+  &--variant-outlined {
+    box-shadow: inset 0 0 0 1px var(--mode-color-primary-800);
+
+    &.lh-button--monochrome {
+      background-color: transparent;
+      box-shadow: none;
+      color: var(--mode-form-button-monochrome-color);
+      outline: 1px solid var(--mode-form-button-monochrome-color);
+    }
+  }
+
+  &--variant-filled {
+    background-color: var(--mode-color-primary-800);
+    color: var(--mode-form-button-filled-text);
+
+    &.lh-button--monochrome {
+      background-color: var(--mode-form-button-monochrome-color);
+      box-shadow: none;
+      color: var(--mode-form-button-monochrome-filled-color);
+      outline: 2px solid var(--mode-form-button-monochrome-color);
+    }
+  }
+
+  &--variant-text {
+    text-align: var(--text-align);
+
+    &.lh-button--monochrome {
+      background-color: transparent;
+      box-shadow: none;
+      color: var(--mode-form-button-monochrome-color);
+      outline: none;
+    }
+  }
+
+  /**
+  * size styles
+  */
+
+  &--size-large,
+  &--size-lg {
+    @include size--medium-styles;
+
+    @include breakpoint-min(desktop) {
+      font-size: var(--lh-font-size-18);
+      gap: 6px;
+      line-height: var(--lh-line-height-1-333);
+      padding: var(--lh-spacing-12) var(--lh-spacing-24);
+
+      // styles-only for the icon font
+      .lh-icon {
+        font-size: var(--lh-icon-size-md);
+      }
+
+      // adjust the padding for the icon position
+      &.lh-button--icon-position-left:not(.lh-button--variant-text) {
+        padding-left: var(--lh-spacing-16);
+        padding-right: var(--lh-spacing-24);
+      }
+
+      &.lh-button--icon-position-right:not(.lh-button--variant-text) {
+        padding-left: var(--lh-spacing-24);
+        padding-right: var(--lh-spacing-16);
+      }
+    }
+  }
+
+  &--size-medium,
+  &--size-md {
+    @include size--small-styles;
+
+    @include breakpoint-min(desktop) {
+      @include size--medium-styles;
+    }
+  }
+
+  &--size-small,
+  &--size-sm {
+    @include size--small-styles;
+  }
+
+  /**
+  * disabled styles
+  */
+
+  &:disabled {
+    color: var(--lh-color-neutral-600);
+    font-weight: var(--lh-font-weight-regular);
+  }
+
+  &--variant-outlined:disabled,
+  &--variant-text:disabled {
+    color: var(--mode-form-button-text-disabled);
+  }
+
+  &--variant-outlined:disabled {
+    box-shadow: inset 0 0 0 1px var(--lh-color-neutral-300);
+
+    &.lh-button--monochrome {
+      box-shadow: none;
+      outline: 1px solid var(--lh-color-neutral-300);
+    }
+  }
+
+  &--variant-filled:disabled {
+    background-color: var(--mode-form-button-filled-background-disabled);
+    color: var(--mode-form-button-filled-text-disabled);
+
+    &.lh-button--monochrome {
+      box-shadow: none;
+      outline: none;
+    }
+  }
+
+  &--variant-text:disabled {
+    color: var(--mode-form-button-text-disabled);
+  }
+
+  /**
+  * Monochrome styles
+  */
+  &--monochrome {
+    background-color: var(--mode-form-button-monochrome-filled-color);
+    box-shadow: none;
+    color: var(--mode-form-button-monochrome-color);
+    outline: 1px solid var(--mode-form-button-monochrome-filled-color);
+  }
+
+  /**
+  * hover styles
+  */
+
+  &:hover:not([disabled]) {
+    cursor: pointer;
+  }
+
+  &--variant-outlined:hover:not([disabled]):not(.lh-button--monochrome),
+  &--variant-text:hover:not([disabled]):not(.lh-button--monochrome) {
+    color: var(--mode-button-cta-color, var(--mode-form-button-text-hover));
+  }
+
+  &--variant-outlined:hover:not([disabled]) {
+    border-width: 2px;
+    text-decoration: none;
+
+    &.lh-button--monochrome {
+      outline-width: 2px;
+    }
+  }
+
+  &--variant-outlined:hover:not([disabled]):not(.lh-button--monochrome) {
+    border-width: 1px;
+    box-shadow: inset 0 0 0 2px var(--mode-form-button-outlined-box-shadow-hover);
+  }
+
+  &--variant-filled:hover:not([disabled]) {
+    background-color: var(--mode-form-button-filled-hover);
+    text-decoration: none;
+
+    &.lh-button--monochrome {
+      background-color: var(--mode-form-button-monochrome-color);
+      text-decoration: underline;
+    }
+  }
+
+  &--variant-text:hover:not([disabled]) {
+    span {
+      text-decoration: var(--icon-button-text-decoration, underline);
+    }
+
+    &.lh-button--monochrome {
+      text-decoration: underline;
+    }
+  }
+
+  /**
+  * focus styles
+  */
+  &:active:not([disabled]),
+  &:focus-visible:not([disabled]) {
+    outline: 4px solid var(--mode-color-focus);
+    outline-offset: var(--lh-spacing-2);
+
+    &.lh-button--variant-outlined {
+      outline: none;
+      box-shadow:
+        inset 0 0 0 1px var(--mode-color-primary-800),
+        0 0 0 4px var(--mode-color-focus);
+      &:hover {
+        box-shadow:
+          inset 0 0 0 2px var(--mode-form-button-outlined-box-shadow-hover),
+          0 0 0 4px var(--mode-color-focus);
+      }
+    }
+
+    &.lh-button--variant-text {
+      outline-offset: var(--badge-outline-offset, var(--lh-spacing-4));
+    }
+  }
+
+  /**
+  * full-width styles
+  */
+
+  &--full-width {
+    justify-content: center;
+    width: 100%;
+  }
+
+  &--full-width-on-mobile {
+    @include breakpoint-max(mobile) {
+      justify-content: center;
+      width: 100%;
+    }
+  }
+
+  &--secondary-nav-boldness {
+    font-weight: var(--lh-font-weight-semibold);
+  }
+
+  // if nested inside lh-icon-button, reset the line-height so it's vertically centered
+  // also move the :focus-visible and :active outline styles to the icon to align with icon-button design
+  &--icon-button {
+    line-height: 1;
+
+    &:active:not([disabled]),
+    &:focus-visible:not([disabled]) {
+      @include icon-button-focus;
+      outline: none;
+    }
+  }
+}

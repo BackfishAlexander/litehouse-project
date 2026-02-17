@@ -1,0 +1,19 @@
+
+/**
+ * Do not edit directly, this file was auto-generated.
+ * Generated on Wed, 28 Aug 2024 17:35:40 GMT
+ */
+
+$lh-progress-tracker-step-width: 1.5rem !default;
+$lh-progress-tracker-step-height: 1.5rem !default;
+$lh-progress-tracker-connector-max-width: 6rem !default;
+$lh-progress-tracker-border-width: 2px !default;
+
+$tokens: (
+  'progress-tracker': (
+    'step-width': $lh-progress-tracker-step-width,
+    'step-height': $lh-progress-tracker-step-height,
+    'connector-max-width': $lh-progress-tracker-connector-max-width,
+    'border-width': $lh-progress-tracker-border-width
+  )
+);

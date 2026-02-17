@@ -1,0 +1,14 @@
+:host,
+:root {
+  --lh-checkbox-height: 18px;
+  --lh-checkbox-width: 18px;
+  --lh-checkbox-label-line-height: 22px;
+  --lh-checkbox-label-padding-left: 8px;
+  --lh-checkbox-error-message-line-height: 16px;
+  --lh-checkbox-error-message-padding-top: 4px;
+  --lh-checkbox-border-radius: 2px;
+  --lh-checkbox-box-shadow: 0px 0px 0px 2px var(--mode-color-focus);
+  --lh-checkbox-border: 1px solid var(--mode-form-input-border-color);
+  --lh-checkbox-asterisk-padding-left: 6px;
+  --lh-checkbox-label-gap: 12px;
+}
