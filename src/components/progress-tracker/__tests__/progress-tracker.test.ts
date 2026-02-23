@@ -19,14 +19,26 @@ describe('lh-progress-tracker', () => {
       el,
       `
       <ol class="lh-progress-tracker lh-progress-tracker--alignment-center lh-progress-tracker--orientation-horizontal" aria-label="progress tracker">
-        <li class="lh-progress-tracker__step lh-progress-tracker--incomplete" aria-label="step 1" aria-current="false">
-          <span aria-hidden="true">1</span>
+        <li class="lh-progress-tracker__step-group">
+          <div class="lh-progress-tracker__step lh-progress-tracker--incomplete" aria-label="step 1" aria-current="false" role="listitem">
+            <span aria-hidden="true">1</span>
+          </div>
+          <div class="lh-progress-tracker__step-label">
+            <slot name="title-1"></slot>
+            <slot name="description-1"></slot>
+          </div>
         </li>
         <li aria-hidden="true" class="lh-progress-tracker__connector-wrapper">
           <div class="lh-progress-tracker__connector lh-progress-tracker--incomplete"></div>
         </li>
-        <li class="lh-progress-tracker__step lh-progress-tracker--incomplete" aria-label="step 2" aria-current="false">
-          <span aria-hidden="true">2</span>
+        <li class="lh-progress-tracker__step-group">
+          <div class="lh-progress-tracker__step lh-progress-tracker--incomplete" aria-label="step 2" aria-current="false" role="listitem">
+            <span aria-hidden="true">2</span>
+          </div>
+          <div class="lh-progress-tracker__step-label">
+            <slot name="title-2"></slot>
+            <slot name="description-2"></slot>
+          </div>
         </li>
       </ol>
       `,
@@ -66,7 +78,7 @@ describe('lh-progress-tracker', () => {
       const el = await fixture(html`
         <lh-progress-tracker steps="${correctNumOfSteps}"></lh-progress-tracker>
       `);
-      const progressTrackerSteps = el.shadowRoot.querySelectorAll('li.lh-progress-tracker__step');
+      const progressTrackerSteps = el.shadowRoot.querySelectorAll('.lh-progress-tracker__step');
       const progressTrackerConnectors = el.shadowRoot.querySelectorAll('li.lh-progress-tracker__connector-wrapper');
 
       expect(progressTrackerSteps.length).toEqual(correctNumOfSteps);
@@ -77,7 +89,7 @@ describe('lh-progress-tracker', () => {
       const el = await fixture(html`
         <lh-progress-tracker steps="${incorrectNumOfSteps}"></lh-progress-tracker>
       `);
-      const progressTrackerSteps = el.shadowRoot.querySelectorAll('li.lh-progress-tracker__step');
+      const progressTrackerSteps = el.shadowRoot.querySelectorAll('.lh-progress-tracker__step');
       const progressTrackerConnectors = el.shadowRoot.querySelectorAll('li.lh-progress-tracker__connector-wrapper');
 
       expect(progressTrackerSteps.length).not.equal(incorrectNumOfSteps);
@@ -96,7 +108,7 @@ describe('lh-progress-tracker', () => {
       const el = await fixture(html`
         <lh-progress-tracker steps="${steps}" active-step="0"></lh-progress-tracker>
       `);
-      const progressTrackerSteps = el.shadowRoot.querySelectorAll('li.lh-progress-tracker__step');
+      const progressTrackerSteps = el.shadowRoot.querySelectorAll('.lh-progress-tracker__step');
 
       progressTrackerSteps.forEach((value) => {
         expect(value.className).not.toContain('lh-progress-tracker--active-step');
@@ -107,7 +119,7 @@ describe('lh-progress-tracker', () => {
       const el = await fixture(html`
         <lh-progress-tracker steps="${steps}" active-step="${correctActiveStep}"></lh-progress-tracker>
       `);
-      const progressTrackerSteps = el.shadowRoot.querySelectorAll('li.lh-progress-tracker__step');
+      const progressTrackerSteps = el.shadowRoot.querySelectorAll('.lh-progress-tracker__step');
 
       progressTrackerSteps.forEach((value, key) => {
         if (key + 1 === correctActiveStep) {
@@ -122,7 +134,7 @@ describe('lh-progress-tracker', () => {
       const el = await fixture(html`
         <lh-progress-tracker steps="${steps}" active-step="${incorrectActiveStep}"></lh-progress-tracker>
       `);
-      const progressTrackerSteps = el.shadowRoot.querySelectorAll('li.lh-progress-tracker__step');
+      const progressTrackerSteps = el.shadowRoot.querySelectorAll('.lh-progress-tracker__step');
 
       progressTrackerSteps.forEach((value) => {
         expect(value.className).not.toContain('lh-progress-tracker--active-step');
@@ -137,7 +149,7 @@ describe('lh-progress-tracker', () => {
       const el = await fixture(html`
         <lh-progress-tracker steps="${steps}" complete></lh-progress-tracker>
       `);
-      const progressTrackerSteps = el.shadowRoot.querySelectorAll('li.lh-progress-tracker__step');
+      const progressTrackerSteps = el.shadowRoot.querySelectorAll('.lh-progress-tracker__step');
       const progressTrackerConnectors = el.shadowRoot.querySelectorAll('li.lh-progress-tracker__connector');
 
       progressTrackerSteps.forEach((value) => {
@@ -200,6 +212,86 @@ describe('lh-progress-tracker', () => {
       const progressTrackerEl = el.shadowRoot.querySelector('ol');
 
       expect(progressTrackerEl.className).toContain(`lh-progress-tracker--orientation-${defaultOrientation}`);
+    });
+  });
+
+  describe('title and description slots: ', async () => {
+    it('should render named title and description slots for each step', async () => {
+      const steps = 3;
+      const el = await fixture(html`
+        <lh-progress-tracker steps="${steps}"></lh-progress-tracker>
+      `);
+
+      for (let i = 1; i <= steps; i += 1) {
+        const titleSlot = el.shadowRoot.querySelector(`slot[name="title-${i}"]`);
+        const descriptionSlot = el.shadowRoot.querySelector(`slot[name="description-${i}"]`);
+
+        expect(titleSlot).not.toBeNull();
+        expect(descriptionSlot).not.toBeNull();
+      }
+    });
+
+    it('should render a step-group wrapper for each step', async () => {
+      const steps = 4;
+      const el = await fixture(html`
+        <lh-progress-tracker steps="${steps}"></lh-progress-tracker>
+      `);
+      const stepGroups = el.shadowRoot.querySelectorAll('.lh-progress-tracker__step-group');
+
+      expect(stepGroups.length).toEqual(steps);
+    });
+
+    it('should render a step-label container for each step', async () => {
+      const steps = 4;
+      const el = await fixture(html`
+        <lh-progress-tracker steps="${steps}"></lh-progress-tracker>
+      `);
+      const stepLabels = el.shadowRoot.querySelectorAll('.lh-progress-tracker__step-label');
+
+      expect(stepLabels.length).toEqual(steps);
+    });
+
+    it('should project slotted title content into the correct slot', async () => {
+      const el = await fixture(html`
+        <lh-progress-tracker steps="2">
+          <span slot="title-1">First Title</span>
+          <span slot="title-2">Second Title</span>
+        </lh-progress-tracker>
+      `);
+      const titleSlot1 = el.shadowRoot.querySelector('slot[name="title-1"]') as HTMLSlotElement;
+      const titleSlot2 = el.shadowRoot.querySelector('slot[name="title-2"]') as HTMLSlotElement;
+
+      expect(titleSlot1.assignedElements().length).toEqual(1);
+      expect(titleSlot1.assignedElements()[0].textContent).toEqual('First Title');
+      expect(titleSlot2.assignedElements().length).toEqual(1);
+      expect(titleSlot2.assignedElements()[0].textContent).toEqual('Second Title');
+    });
+
+    it('should project slotted description content into the correct slot', async () => {
+      const el = await fixture(html`
+        <lh-progress-tracker steps="2">
+          <span slot="description-1">First Description</span>
+          <span slot="description-2">Second Description</span>
+        </lh-progress-tracker>
+      `);
+      const descSlot1 = el.shadowRoot.querySelector('slot[name="description-1"]') as HTMLSlotElement;
+      const descSlot2 = el.shadowRoot.querySelector('slot[name="description-2"]') as HTMLSlotElement;
+
+      expect(descSlot1.assignedElements().length).toEqual(1);
+      expect(descSlot1.assignedElements()[0].textContent).toEqual('First Description');
+      expect(descSlot2.assignedElements().length).toEqual(1);
+      expect(descSlot2.assignedElements()[0].textContent).toEqual('Second Description');
+    });
+
+    it('should have empty slots when no content is provided', async () => {
+      const el = await fixture(html`
+        <lh-progress-tracker steps="2"></lh-progress-tracker>
+      `);
+      const titleSlot = el.shadowRoot.querySelector('slot[name="title-1"]') as HTMLSlotElement;
+      const descSlot = el.shadowRoot.querySelector('slot[name="description-1"]') as HTMLSlotElement;
+
+      expect(titleSlot.assignedElements().length).toEqual(0);
+      expect(descSlot.assignedElements().length).toEqual(0);
     });
   });
 });
