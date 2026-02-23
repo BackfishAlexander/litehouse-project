@@ -36,6 +36,7 @@
 .lh-progress-tracker__step {
   align-items: center;
   border-style: solid;
+  cursor: pointer;
   border-width: var(--lh-progress-tracker-border-width);
   border-radius: 50%;
   box-sizing: border-box;
@@ -46,6 +47,11 @@
   justify-content: center;
   min-height: var(--lh-progress-tracker-step-height);
   min-width: var(--lh-progress-tracker-step-width);
+
+  &:focus-visible {
+    outline: 2px solid var(--active-border-color-mode);
+    outline-offset: 2px;
+  }
 
   // styles-only for the icon check-bold
   .lh-icon {

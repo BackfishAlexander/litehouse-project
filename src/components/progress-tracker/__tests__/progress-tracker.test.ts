@@ -1,6 +1,6 @@
 import { fixture, assert } from '@open-wc/testing';
 import { html } from 'lit/static-html.js';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import ProgressTracker from '@/components/progress-tracker/progress-tracker';
 
 describe('lh-progress-tracker', () => {
@@ -20,7 +20,7 @@ describe('lh-progress-tracker', () => {
       `
       <ol class="lh-progress-tracker lh-progress-tracker--alignment-center lh-progress-tracker--orientation-horizontal" aria-label="progress tracker">
         <li class="lh-progress-tracker__step-group">
-          <div class="lh-progress-tracker__step lh-progress-tracker--incomplete" aria-label="step 1" aria-current="false" role="listitem">
+          <div class="lh-progress-tracker__step lh-progress-tracker--incomplete" aria-label="step 1" aria-current="false" role="listitem" tabindex="0">
             <span aria-hidden="true">1</span>
           </div>
           <div class="lh-progress-tracker__step-label">
@@ -32,7 +32,7 @@ describe('lh-progress-tracker', () => {
           <div class="lh-progress-tracker__connector lh-progress-tracker--incomplete"></div>
         </li>
         <li class="lh-progress-tracker__step-group">
-          <div class="lh-progress-tracker__step lh-progress-tracker--incomplete" aria-label="step 2" aria-current="false" role="listitem">
+          <div class="lh-progress-tracker__step lh-progress-tracker--incomplete" aria-label="step 2" aria-current="false" role="listitem" tabindex="0">
             <span aria-hidden="true">2</span>
           </div>
           <div class="lh-progress-tracker__step-label">
@@ -292,6 +292,88 @@ describe('lh-progress-tracker', () => {
 
       expect(titleSlot.assignedElements().length).toEqual(0);
       expect(descSlot.assignedElements().length).toEqual(0);
+    });
+  });
+
+  describe('step click events: ', async () => {
+    it('should emit lh-click when a step is clicked', async () => {
+      const el = await fixture(html`
+        <lh-progress-tracker steps="3"></lh-progress-tracker>
+      `);
+      const listener = vi.fn();
+      el.addEventListener('lh-click', listener);
+
+      const step = el.shadowRoot.querySelector('.lh-progress-tracker__step');
+      (step as HTMLElement).click();
+
+      expect(listener).toHaveBeenCalledOnce();
+      expect(listener.mock.calls[0][0].detail.step).toEqual(1);
+    });
+
+    it('should emit lh-click on Enter keydown', async () => {
+      const el = await fixture(html`
+        <lh-progress-tracker steps="3"></lh-progress-tracker>
+      `);
+      const listener = vi.fn();
+      el.addEventListener('lh-click', listener);
+
+      const step = el.shadowRoot.querySelector('.lh-progress-tracker__step');
+      step.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true, composed: true }));
+
+      expect(listener).toHaveBeenCalledOnce();
+      expect(listener.mock.calls[0][0].detail.step).toEqual(1);
+    });
+
+    it('should emit lh-click on Space keydown', async () => {
+      const el = await fixture(html`
+        <lh-progress-tracker steps="3"></lh-progress-tracker>
+      `);
+      const listener = vi.fn();
+      el.addEventListener('lh-click', listener);
+
+      const step = el.shadowRoot.querySelector('.lh-progress-tracker__step');
+      step.dispatchEvent(new KeyboardEvent('keydown', { key: ' ', bubbles: true, composed: true }));
+
+      expect(listener).toHaveBeenCalledOnce();
+      expect(listener.mock.calls[0][0].detail.step).toEqual(1);
+    });
+
+    it('should not emit lh-click on other keys', async () => {
+      const el = await fixture(html`
+        <lh-progress-tracker steps="3"></lh-progress-tracker>
+      `);
+      const listener = vi.fn();
+      el.addEventListener('lh-click', listener);
+
+      const step = el.shadowRoot.querySelector('.lh-progress-tracker__step');
+      step.dispatchEvent(new KeyboardEvent('keydown', { key: 'Tab', bubbles: true, composed: true }));
+
+      expect(listener).not.toHaveBeenCalled();
+    });
+
+    it('should include correct step number in event detail', async () => {
+      const el = await fixture(html`
+        <lh-progress-tracker steps="4"></lh-progress-tracker>
+      `);
+      const listener = vi.fn();
+      el.addEventListener('lh-click', listener);
+
+      const steps = el.shadowRoot.querySelectorAll('.lh-progress-tracker__step');
+      (steps[2] as HTMLElement).click();
+
+      expect(listener).toHaveBeenCalledOnce();
+      expect(listener.mock.calls[0][0].detail.step).toEqual(3);
+    });
+
+    it('should make steps focusable with tabindex', async () => {
+      const el = await fixture(html`
+        <lh-progress-tracker steps="3"></lh-progress-tracker>
+      `);
+      const steps = el.shadowRoot.querySelectorAll('.lh-progress-tracker__step');
+
+      steps.forEach((step) => {
+        expect(step.getAttribute('tabindex')).toEqual('0');
+      });
     });
   });
 });

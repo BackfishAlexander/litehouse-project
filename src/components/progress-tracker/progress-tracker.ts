@@ -7,6 +7,7 @@ import '@/components/icon/icon';
 import { classMap } from 'lit/directives/class-map.js';
 import { ClassMapReturnType } from '@/types/returnTypes';
 import LitehouseComponent from '@/utilities/base-classes/litehouse-component';
+import { EventTypes } from '@/enums/eventEnums';
 
 /**
  * Progress tracker is used to display the progress of a multi-step process.
@@ -57,6 +58,17 @@ export default class ProgressTracker extends LitehouseComponent {
    */
   @property({type: String, reflect: true, useDefault: true})
   orientation: ProgressTrackerOrientations = ProgressTrackerOrientations.Horizontal;
+
+  private handleStepClick = (step: number): void => {
+    this.emitEvent(EventTypes.Click, { step });
+  };
+
+  private handleStepKeydown = (event: KeyboardEvent, step: number): void => {
+    if (event.key === 'Enter' || event.key === ' ') {
+      event.preventDefault();
+      this.emitEvent(EventTypes.Click, { step });
+    }
+  };
 
   // if not the last step, add the connector after step
   private getConnector = (i: number): TemplateResult<1> | null => {
@@ -140,6 +152,9 @@ export default class ProgressTracker extends LitehouseComponent {
             aria-label="${ariaLabel}"
             aria-current="${ariaCurrent}"
             role="listitem"
+            tabindex="0"
+            @click="${() => this.handleStepClick(i + 1)}"
+            @keydown="${(e: KeyboardEvent) => this.handleStepKeydown(e, i + 1)}"
           >
             ${stepContent}
           </div>

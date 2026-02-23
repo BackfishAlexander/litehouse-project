@@ -118,8 +118,28 @@
         <div class="component-demo">
           <lh-progress-tracker steps="4" complete orientation="vertical"></lh-progress-tracker>
         </div>
-      </div>  
+      </div>
+
+      <div class="component-demo">
+        <div class="component-title">Clickable Steps</div>
+        <lh-progress-tracker id="clickable-demo" steps="4" active-step="2" alignment="center">
+          <span slot="title-1">Title</span>
+          <span slot="description-1">Subtitle</span>
+          <span slot="title-2">Title</span>
+          <span slot="description-2">Subtitle</span>
+          <span slot="title-3">Title</span>
+          <span slot="description-3">Subtitle</span>
+          <span slot="title-4">Title</span>
+          <span slot="description-4">Subtitle</span>
+        </lh-progress-tracker>
+        <p id="click-output" style="margin-top: 12px; font-family: sans-serif; color: #666;">Click a step...</p>
+      </div>
     </div>
     <script type="module" src="/src/index.ts"></script>
+    <script>
+      document.getElementById('clickable-demo').addEventListener('lh-click', function(e) {
+        document.getElementById('click-output').textContent = 'Step ' + e.detail.step + ' clicked!';
+      });
+    </script>
   </body>
 </html>
