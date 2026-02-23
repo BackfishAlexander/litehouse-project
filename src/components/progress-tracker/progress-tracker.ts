@@ -117,7 +117,9 @@ export default class ProgressTracker extends LitehouseComponent {
     for (let i = 0; i < this.steps; i += 1) {
       let stepStatusClass = 'incomplete'; // Class representing state of step status
       let stepContent = html`
-        <span aria-hidden="true">${i + 1}</span>
+        <slot name="icon-${i + 1}">
+          <span aria-hidden="true">${i + 1}</span>
+        </slot>
       `; // Content of step
       let ariaLabel = `step ${i + 1}`; // Value for aria-label property; default value is step number
       let ariaCurrent = 'false'; // Value for aria-current property; default value is empty/false

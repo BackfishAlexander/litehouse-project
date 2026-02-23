@@ -21,7 +21,9 @@ describe('lh-progress-tracker', () => {
       <ol class="lh-progress-tracker lh-progress-tracker--alignment-center lh-progress-tracker--orientation-horizontal" aria-label="progress tracker">
         <li class="lh-progress-tracker__step-group">
           <div class="lh-progress-tracker__step lh-progress-tracker--incomplete" aria-label="step 1" aria-current="false" role="listitem" tabindex="0">
-            <span aria-hidden="true">1</span>
+            <slot name="icon-1">
+              <span aria-hidden="true">1</span>
+            </slot>
           </div>
           <div class="lh-progress-tracker__step-label">
             <slot name="title-1"></slot>
@@ -33,7 +35,9 @@ describe('lh-progress-tracker', () => {
         </li>
         <li class="lh-progress-tracker__step-group">
           <div class="lh-progress-tracker__step lh-progress-tracker--incomplete" aria-label="step 2" aria-current="false" role="listitem" tabindex="0">
-            <span aria-hidden="true">2</span>
+            <slot name="icon-2">
+              <span aria-hidden="true">2</span>
+            </slot>
           </div>
           <div class="lh-progress-tracker__step-label">
             <slot name="title-2"></slot>
@@ -373,6 +377,57 @@ describe('lh-progress-tracker', () => {
 
       steps.forEach((step) => {
         expect(step.getAttribute('tabindex')).toEqual('0');
+      });
+    });
+  });
+
+  describe('icon slot: ', async () => {
+    it('should render named icon slots for each step', async () => {
+      const steps = 3;
+      const el = await fixture(html`
+        <lh-progress-tracker steps="${steps}"></lh-progress-tracker>
+      `);
+
+      for (let i = 1; i <= steps; i += 1) {
+        const iconSlot = el.shadowRoot.querySelector(`slot[name="icon-${i}"]`);
+        expect(iconSlot).not.toBeNull();
+      }
+    });
+
+    it('should render default numeral when no icon slot content is provided', async () => {
+      const el = await fixture(html`
+        <lh-progress-tracker steps="3"></lh-progress-tracker>
+      `);
+      const iconSlot = el.shadowRoot.querySelector('slot[name="icon-1"]') as HTMLSlotElement;
+      const fallbackSpan = iconSlot.querySelector('span');
+
+      expect(iconSlot.assignedElements().length).toEqual(0);
+      expect(fallbackSpan.textContent).toEqual('1');
+    });
+
+    it('should render slotted icon content when provided', async () => {
+      const el = await fixture(html`
+        <lh-progress-tracker steps="3">
+          <lh-icon slot="icon-1" name="user" size="xs"></lh-icon>
+        </lh-progress-tracker>
+      `);
+      const iconSlot = el.shadowRoot.querySelector('slot[name="icon-1"]') as HTMLSlotElement;
+
+      expect(iconSlot.assignedElements().length).toEqual(1);
+    });
+
+    it('should show check icon on completed steps even when icon slot content is provided', async () => {
+      const el = await fixture(html`
+        <lh-progress-tracker steps="3" complete>
+          <lh-icon slot="icon-1" name="user" size="xs"></lh-icon>
+        </lh-progress-tracker>
+      `);
+      const iconSlot = el.shadowRoot.querySelector('slot[name="icon-1"]');
+      const steps = el.shadowRoot.querySelectorAll('.lh-progress-tracker__step');
+
+      expect(iconSlot).toBeNull();
+      steps.forEach((step) => {
+        expect(step.querySelector('lh-icon[name="check-bold"]')).not.toBeNull();
       });
     });
   });

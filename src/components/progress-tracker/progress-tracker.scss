@@ -82,6 +82,11 @@
   color: var(--mode-color-primary-800, --lh-color-primary-800);
 }
 
+::slotted([slot^='icon-']) {
+  font-size: var(--lh-icon-size-xs);
+  line-height: inherit;
+}
+
 ::slotted([slot^='description-']) {
   font-family: var(--lh-font-family-sans-serif);
   font-size: var(--lh-text-font-size-xs);

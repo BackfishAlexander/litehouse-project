@@ -121,6 +121,24 @@
       </div>
 
       <div class="component-demo">
+        <div class="component-title">Custom Icon Steps</div>
+        <lh-progress-tracker steps="4" active-step="2" alignment="center">
+          <lh-icon slot="icon-1" name="user" size="xs"></lh-icon>
+          <span slot="title-1">Account</span>
+          <span slot="description-1">Create account</span>
+          <lh-icon slot="icon-2" name="id-card" size="xs"></lh-icon>
+          <span slot="title-2">Profile</span>
+          <span slot="description-2">Set up profile</span>
+          <lh-icon slot="icon-3" name="gear" size="xs"></lh-icon>
+          <span slot="title-3">Settings</span>
+          <span slot="description-3">Configure</span>
+          <lh-icon slot="icon-4" name="seal-check" size="xs"></lh-icon>
+          <span slot="title-4">Review</span>
+          <span slot="description-4">Submit</span>
+        </lh-progress-tracker>
+      </div>
+
+      <div class="component-demo">
         <div class="component-title">Clickable Steps</div>
         <lh-progress-tracker id="clickable-demo" steps="4" active-step="2" alignment="center">
           <span slot="title-1">Title</span>
