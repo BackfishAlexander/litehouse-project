@@ -81,6 +81,15 @@ export default class ProgressTracker extends LitehouseComponent {
   // If step is complete, return true
   private isStepComplete = (i: number): boolean => this.complete || this.activeStep > i + 1;
 
+  private renderStepLabel = (i: number): TemplateResult<1> => {
+    return html`
+      <div class="lh-progress-tracker__step-label">
+        <slot name="title-${i + 1}"></slot>
+        <slot name="description-${i + 1}"></slot>
+      </div>
+    `;
+  };
+
   private renderSteps = () => {
     const steps = [];
 
@@ -125,12 +134,16 @@ export default class ProgressTracker extends LitehouseComponent {
       }
 
       const htmlStep = html`
-        <li
-          class="lh-progress-tracker__step lh-progress-tracker--${stepStatusClass}"
-          aria-label="${ariaLabel}"
-          aria-current="${ariaCurrent}"
-        >
-          ${stepContent}
+        <li class="lh-progress-tracker__step-group">
+          <div
+            class="lh-progress-tracker__step lh-progress-tracker--${stepStatusClass}"
+            aria-label="${ariaLabel}"
+            aria-current="${ariaCurrent}"
+            role="listitem"
+          >
+            ${stepContent}
+          </div>
+          ${this.renderStepLabel(i)}
         </li>
         ${this.getConnector(i)}
       `;

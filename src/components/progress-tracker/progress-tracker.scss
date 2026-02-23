@@ -24,10 +24,10 @@
 }
 
 .lh-progress-tracker {
-  align-items: center;
+  align-items: flex-start;
   display: flex;
   flex-direction: row;
-  height: var(--lh-progress-tracker-wrapper-height);
+  min-height: var(--lh-progress-tracker-wrapper-height);
   padding-inline-start: 0;
   line-height: 0;
   @include add-spacing;
@@ -55,6 +55,34 @@
   }
 }
 
+.lh-progress-tracker__step-group {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  list-style: none;
+}
+
+.lh-progress-tracker__step-label {
+  display: flex;
+  flex-direction: column;
+  text-align: center;
+  line-height: normal;
+}
+
+::slotted([slot^='title-']) {
+  font-family: var(--lh-font-family-sans-serif);
+  font-size: var(--lh-text-font-size-sm);
+  font-weight: var(--lh-font-weight-regular);
+  color: var(--mode-color-primary-800, --lh-color-primary-800);
+}
+
+::slotted([slot^='description-']) {
+  font-family: var(--lh-font-family-sans-serif);
+  font-size: var(--lh-text-font-size-xs);
+  font-weight: var(--lh-font-weight-regular);
+  color: var(--lh-color-neutral-600);
+}
+
 // The container for the progress-tracker connector
 .lh-progress-tracker__connector-wrapper {
   align-items: center;
@@ -63,6 +91,7 @@
   flex-grow: 1;
   justify-content: center;
   margin: var(--lh-spacing-8);
+  margin-top: calc(var(--lh-progress-tracker-step-height) / 2);
   max-width: var(--lh-progress-tracker-connector-max-width);
   min-width: var(--lh-progress-tracker-connector-container-min-width);
 }
@@ -125,9 +154,18 @@ $alignments: ('left', 'center', 'right');
 
 .lh-progress-tracker--orientation-vertical {
     flex-direction: column;
-    align-items: center;
+    align-items: flex-start;
     height: auto;
-    width: var(--lh-progress-tracker-wrapper-height);
+    width: fit-content;
+
+    .lh-progress-tracker__step-group {
+      flex-direction: row;
+    }
+
+    .lh-progress-tracker__step-label {
+      text-align: left;
+      margin-left: var(--lh-spacing-8);
+    }
 
     .lh-progress-tracker__connector-wrapper {
       flex-direction: column;
@@ -138,6 +176,8 @@ $alignments: ('left', 'center', 'right');
       max-height: var(--lh-progress-tracker-connector-max-width);
       min-width: auto;
       max-width: none;
+      margin-top: var(--lh-spacing-8);
+      margin-left: calc(var(--lh-progress-tracker-step-width) / 2);
   }
 
     .lh-progress-tracker__connector.lh-progress-tracker--incomplete {
