@@ -366,3 +366,10 @@ export enum TileThemes {
   Transparent = 'transparent',
   White = 'white',
 }
+
+/* Progress Tracker */
+
+export enum ProgressTrackerOrientations {
+  Vertical = 'vertical',
+  Horizontal = 'horizontal',
+}

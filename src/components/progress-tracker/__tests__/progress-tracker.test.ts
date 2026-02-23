@@ -18,7 +18,7 @@ describe('lh-progress-tracker', () => {
     assert.shadowDom.equal(
       el,
       `
-      <ol class="lh-progress-tracker lh-progress-tracker--alignment-center" aria-label="progress tracker">
+      <ol class="lh-progress-tracker lh-progress-tracker--alignment-center lh-progress-tracker--orientation-horizontal" aria-label="progress tracker">
         <li class="lh-progress-tracker__step lh-progress-tracker--incomplete" aria-label="step 1" aria-current="false">
           <span aria-hidden="true">1</span>
         </li>
@@ -158,6 +158,48 @@ describe('lh-progress-tracker', () => {
       progressTrackerConnectors.forEach((value) => {
         expect(value.className).toContain('lh-progress-tracker__step lh-progress-tracker--complete');
       });
+    });
+  });
+
+  describe('orientation prop: ', async () => {
+    const realOrientation = 'vertical';
+    const defaultOrientation = 'horizontal';
+    const fakeOrientation = 'diagonal';
+
+    it('should add correct class, if orientation is vertical', async () => {
+      const el = await fixture(html`
+        <lh-progress-tracker orientation="${realOrientation}"></lh-progress-tracker>
+      `);
+      const progressTrackerEl = el.shadowRoot.querySelector('ol');
+
+      expect(progressTrackerEl.className).toContain(`lh-progress-tracker--orientation-${realOrientation}`);
+    });
+
+    it('should add correct class, if orientation is horizontal', async () => {
+      const el = await fixture(html`
+        <lh-progress-tracker orientation="${defaultOrientation}"></lh-progress-tracker>
+      `);
+      const progressTrackerEl = el.shadowRoot.querySelector('ol');
+
+      expect(progressTrackerEl.className).toContain(`lh-progress-tracker--orientation-${defaultOrientation}`);
+    });
+
+    it('should not add class, if orientation does not exist', async () => {
+      const el = await fixture(html`
+        <lh-progress-tracker orientation="${fakeOrientation}"></lh-progress-tracker>
+      `);
+      const progressTrackerEl = el.shadowRoot.querySelector('ol');
+
+      expect(progressTrackerEl.className).not.toContain(`lh-progress-tracker--orientation-${fakeOrientation}`);
+    });
+
+    it('should render with horizontal orientation by default', async () => {
+      const el = await fixture(html`
+        <lh-progress-tracker></lh-progress-tracker>
+      `);
+      const progressTrackerEl = el.shadowRoot.querySelector('ol');
+
+      expect(progressTrackerEl.className).toContain(`lh-progress-tracker--orientation-${defaultOrientation}`);
     });
   });
 });

@@ -122,3 +122,39 @@ $alignments: ('left', 'center', 'right');
     justify-content: var(--lh-align-#{$value});
   }
 }
+
+.lh-progress-tracker--orientation-vertical {
+    flex-direction: column;
+    align-items: center;
+    height: auto;
+    width: var(--lh-progress-tracker-wrapper-height);
+
+    .lh-progress-tracker__connector-wrapper {
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: var(--lh-progress-tracker-connector-max-width);
+      min-height: var(--lh-progress-tracker-connector-container-min-width);
+      max-height: var(--lh-progress-tracker-connector-max-width);
+      min-width: auto;
+      max-width: none;
+  }
+
+    .lh-progress-tracker__connector.lh-progress-tracker--incomplete {
+      border-top-width: 0;
+      border-bottom-width: 0;
+      border-right-width: var(--lh-border-width-none);
+      border-left-width: var(--lh-border-width-thin);
+      width: 0;
+      height: var(--lh-progress-tracker-width);
+    }
+
+    .lh-progress-tracker__connector.lh-progress-tracker--complete {
+      border-top-width: 0;
+      border-bottom-width: 0;
+      border-right-width: var(--lh-border-width-none);
+      border-left-width: 3px;
+      width: 0;
+      height: var(--lh-progress-tracker-width);
+    }
+}

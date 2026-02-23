@@ -1,6 +1,6 @@
 import { html, TemplateResult, unsafeCSS } from 'lit';
 import { property } from 'lit/decorators.js';
-import { Alignments } from '@/enums/propertyOptionsEnums';
+import { Alignments, ProgressTrackerOrientations } from '@/enums/propertyOptionsEnums';
 import { isValidValue } from '@/utilities/helpers';
 import progressTrackerStyles from '@/components/progress-tracker/progress-tracker.scss?inline';
 import '@/components/icon/icon';
@@ -49,6 +49,14 @@ export default class ProgressTracker extends LitehouseComponent {
    */
   @property({ type: Boolean, reflect: true })
   complete: boolean = false;
+
+  /**
+   * The orientation of the progress-tracker.
+   * @type {'horizontal' | 'vertical'}
+   * @default 'horizontal'
+   */
+  @property({type: String, reflect: true, useDefault: true})
+  orientation: ProgressTrackerOrientations = ProgressTrackerOrientations.Horizontal;
 
   // if not the last step, add the connector after step
   private getConnector = (i: number): TemplateResult<1> | null => {
@@ -137,6 +145,7 @@ export default class ProgressTracker extends LitehouseComponent {
     classMap({
       'lh-progress-tracker': true,
       [`lh-progress-tracker--alignment-${this.alignment}`]: isValidValue(this.alignment, Alignments),
+      [`lh-progress-tracker--orientation-${this.orientation}`]: isValidValue(this.orientation, ProgressTrackerOrientations),
     });
 
   override render() {

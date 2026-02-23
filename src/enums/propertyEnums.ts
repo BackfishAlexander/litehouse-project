@@ -33,6 +33,7 @@ export enum ProgressTrackerProperties {
   Alignment = 'alignment',
   Steps = 'steps',
   Complete = 'complete',
+  Orientation = 'orientation',
 }
 
 export enum AlertProperties {
